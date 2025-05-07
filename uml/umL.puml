@@ -1,0 +1,97 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam classFontStyle Bold
+skinparam style strictuml
+hide empty members
+
+
+package Personnage{
+    class Joueur{
+    - nom : String
+    - race : Race
+    - classe : Classe
+    - PV : Integer
+    - Force : Integer
+    - Dexterite : Integer
+    - Vitesse : Integer
+    - Initiative : Integer
+    - Inventaire[] : List<Equipement>
+    - Equipement_porte[] : List<Equipement>
+    <<create>> Joueur(nom : String, race : Race, classe : Classe)
+    }
+
+    class Monstre{
+    -especes : String
+    -numero : Integer
+    -portee : Integer
+    -damage : Integer
+    -PV : Integer
+    -Force : Integer
+    -Dexterite : Integer
+    -Armure : Armor
+    -Initiative : Integer
+    }
+    package Race{
+        interface Race{
+        }
+
+        class Elfe implements Race{
+        }
+
+        class Halfelins implements Race{
+        }
+
+        class Humain implements Race{
+        }
+
+        class Nains implements Race{
+        }
+    }
+
+    package Classe{
+        interface Classe{
+        }
+
+        class Clercs implements Classe{
+        }
+
+        class Guerrier implements Classe{
+        }
+
+        class Magiciens implements Classe{
+        }
+
+        class Roublards implements Classe{
+        }
+    }
+}
+interface Equipement{
+}
+
+class Armure implements Equipement{
+}
+
+class Arme implements Equipement{
+}
+
+package MASTERMIND{
+    class Mastermind{
+    - nom : String
+    +creation_2_la_tecar : Integer
+    +ajout_D_zobs : Integer
+    +creation_D_tripleMonstre : Integer
+    +positionnement_persos : Integer
+    +positionnement_equipement : Integer
+    +presentation : String
+    }
+}
+
+Joueur o-> "*\n-Equipement_porte" Equipement : > porte
+Joueur o-> "*\n-Inventaire" Equipement : > peut posseder
+Joueur *---> "1\n- race" Race
+Joueur *---> "1\n- classe" Classe
+
+
+
+@enduml
