@@ -5,93 +5,361 @@ skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty members
 
+package Personnage {
+    abstract class Personnage {
+        # nom : String
+        # PV : Integer
+        # force : Integer
+        # dexterite : Integer
+        # vitesse : Integer
+        # initiative : Integer
 
-package Personnage{
-    class Joueur{
-    - nom : String
-    - race : Race
-    - classe : Classe
-    - PV : Integer
-    - Force : Integer
-    - Dexterite : Integer
-    - Vitesse : Integer
-    - Initiative : Integer
-    - Inventaire[] : List<Equipement>
-    - Equipement_porte[] : List<Equipement>
-    <<create>> Joueur(nom : String, race : Race, classe : Classe)
+        + {abstract} attaquer(cible : Personnage) : Integer
+        + recevoirDegats(degats : Integer) : void
+        + seDeplacer(distance : Integer) : void
+        + estVivant() : Boolean
+        + getInitiative() : Integer
+        + getVitesse() : Integer
+        + getForce() : Integer
+        + getDexterite() : Integer
+        + getPosition() : Position
+        + setPosition(position : Position) : void
+        + getNom() : String
     }
 
-    class Monstre{
-    -especes : String
-    -numero : Integer
-    -portee : Integer
-    -damage : Integer
-    -PV : Integer
-    -Force : Integer
-    -Dexterite : Integer
-    -Armure : Armor
-    -Initiative : Integer
-    }
-    package Race{
-        interface Race{
-        }
+    class Joueur extends Personnage {
+        - race : Race
+        - classe : Classe
+        - inventaire : List<Equipement>
+        - equipementPorte : Map<TypeEquipement, Equipement>
 
-        class Elfe implements Race{
-        }
-
-        class Halfelins implements Race{
-        }
-
-        class Humain implements Race{
-        }
-
-        class Nains implements Race{
-        }
+        + <<create>> Joueur(nom : String, race : Race, classe : Classe)
+        + equiper(equipement : Equipement) : void
+        + ramasserEquipement(equipement : Equipement) : void
+        + attaquer(cible : Personnage) : Integer
+        + lancerJetAttaque() : Integer
+        + lancerJetDegats(arme : Arme) : Integer
+        + getClasseArmure() : Integer
+        + getInventaire() : List<Equipement>
+        + getEquipementPorte() : Map<TypeEquipement, Equipement>
     }
 
-    package Classe{
-        interface Classe{
+    class Monstre extends Personnage {
+        - espece : String
+        - numero : Integer
+        - portee : Integer
+        - degats : String
+        - classeArmure : Integer
+
+        + <<create>> Monstre(espece : String, numero : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer, portee : Integer, degats : String, classeArmure : Integer)
+        + attaquer(cible : Personnage) : Integer
+        + lancerJetAttaque() : Integer
+        + lancerJetDegats() : Integer
+        + getClasseArmure() : Integer
+        + getPortee() : Integer
+        + getEspece() : String
+        + getNumero() : Integer
+    }
+
+    package Race {
+        interface Race {
+            + appliquerBonus(joueur : Joueur) : void
+            + getNom() : String
         }
 
-        class Clercs implements Classe{
+        class Elfe implements Race {
+            + <<create>> Elfe()
+            + appliquerBonus(joueur : Joueur) : void
+            + getNom() : String
         }
 
-        class Guerrier implements Classe{
+        class Halfelin implements Race {
+            + <<create>> Halfelin()
+            + appliquerBonus(joueur : Joueur) : void
+            + getNom() : String
         }
 
-        class Magiciens implements Classe{
+        class Humain implements Race {
+            + <<create>> Humain()
+            + appliquerBonus(joueur : Joueur) : void
+            + getNom() : String
         }
 
-        class Roublards implements Classe{
+        class Nain implements Race {
+            + <<create>> Nain()
+            + appliquerBonus(joueur : Joueur) : void
+            + getNom() : String
+        }
+    }
+
+    package Classe {
+        interface Classe {
+            + initialiserEquipement() : List<Equipement>
+            + getPointsDeVieBase() : Integer
+            + getNom() : String
+        }
+
+        class Clerc implements Classe {
+            + <<create>> Clerc()
+            + initialiserEquipement() : List<Equipement>
+            + getPointsDeVieBase() : Integer
+            + getNom() : String
+        }
+
+        class Guerrier implements Classe {
+            + <<create>> Guerrier()
+            + initialiserEquipement() : List<Equipement>
+            + getPointsDeVieBase() : Integer
+            + getNom() : String
+        }
+
+        class Magicien implements Classe {
+            + <<create>> Magicien()
+            + initialiserEquipement() : List<Equipement>
+            + getPointsDeVieBase() : Integer
+            + getNom() : String
+        }
+
+        class Roublard implements Classe {
+            + <<create>> Roublard()
+            + initialiserEquipement() : List<Equipement>
+            + getPointsDeVieBase() : Integer
+            + getNom() : String
         }
     }
 }
-interface Equipement{
-}
 
-class Armure implements Equipement{
-}
+package Equipement {
+    enum TypeEquipement {
+        ARME
+        ARMURE
+    }
 
-class Arme implements Equipement{
-}
+    interface Equipement {
+        + getNom() : String
+        + getType() : TypeEquipement
+        + appliquerEffet(joueur : Joueur) : void
+        + retirerEffet(joueur : Joueur) : void
+    }
 
-package MASTERMIND{
-    class Mastermind{
-    - nom : String
-    +creation_2_la_tecar : Integer
-    +ajout_D_zobs : Integer
-    +creation_D_tripleMonstre : Integer
-    +positionnement_persos : Integer
-    +positionnement_equipement : Integer
-    +presentation : String
+    abstract class Armure implements Equipement {
+        # nom : String
+        # classeArmure : Integer
+        # estArmureLourde : Boolean
+
+        + <<create>> Armure(nom : String, classeArmure : Integer, estArmureLourde : Boolean)
+        + getClasseArmure() : Integer
+        + getType() : TypeEquipement
+        + estArmureLourde() : Boolean
+        + appliquerEffet(joueur : Joueur) : void
+        + retirerEffet(joueur : Joueur) : void
+        + getNom() : String
+    }
+
+    abstract class Arme implements Equipement {
+        # nom : String
+        # degats : String
+        # portee : Integer
+        # estArmeDeGuerre : Boolean
+        # estArmeDistance : Boolean
+
+        + <<create>> Arme(nom : String, degats : String, portee : Integer, estArmeDeGuerre : Boolean, estArmeDistance : Boolean)
+        + getDegats() : String
+        + getPortee() : Integer
+        + getType() : TypeEquipement
+        + estArmeDeGuerre() : Boolean
+        + estArmeDistance() : Boolean
+        + appliquerEffet(joueur : Joueur) : void
+        + retirerEffet(joueur : Joueur) : void
+        + getNom() : String
+    }
+
+    class ArmureEcailles extends Armure {
+        + <<create>> ArmureEcailles()
+    }
+
+    class DemiPlate extends Armure {
+        + <<create>> DemiPlate()
+    }
+
+    class CotteDeMailles extends Armure {
+        + <<create>> CotteDeMailles()
+    }
+
+    class Harnois extends Armure {
+        + <<create>> Harnois()
+    }
+
+    class Baton extends Arme {
+        + <<create>> Baton()
+    }
+
+    class MasseDArmes extends Arme {
+        + <<create>> MasseDArmes()
+    }
+
+    class EpeeLongue extends Arme {
+        + <<create>> EpeeLongue()
+    }
+
+    class Rapiere extends Arme {
+        + <<create>> Rapiere()
+    }
+
+    class ArbaleteLegere extends Arme {
+        + <<create>> ArbaleteLegere()
+    }
+
+    class Fronde extends Arme {
+        + <<create>> Fronde()
+    }
+
+    class ArcCourt extends Arme {
+        + <<create>> ArcCourt()
     }
 }
 
-Joueur o-> "*\n-Equipement_porte" Equipement : > porte
-Joueur o-> "*\n-Inventaire" Equipement : > peut posseder
-Joueur *---> "1\n- race" Race
-Joueur *---> "1\n- classe" Classe
+package Jeu {
+    class Position {
+        - x : Integer
+        - y : Integer
 
+        + <<create>> Position(x : Integer, y : Integer)
+        + getX() : Integer
+        + getY() : Integer
+        + equals(autre : Object) : Boolean
+        + distanceDe(autre : Position) : Integer
+    }
 
+    class Carte {
+        - largeur : Integer
+        - hauteur : Integer
+        - obstacles : Set<Position>
+        - equipements : Map<Position, Equipement>
+        - personnages : Map<Position, Personnage>
+
+        + <<create>> Carte(largeur : Integer, hauteur : Integer)
+        + ajouterObstacle(position : Position) : void
+        + ajouterEquipement(position : Position, equipement : Equipement) : void
+        + placerPersonnage(position : Position, personnage : Personnage) : void
+        + deplacerPersonnage(debut : Position, fin : Position) : void
+        + estAccessible(position : Position) : Boolean
+        + getEquipement(position : Position) : Equipement
+        + retirerEquipement(position : Position) : Equipement
+        + getPersonnage(position : Position) : Personnage
+        + getLargeur() : Integer
+        + getHauteur() : Integer
+        + afficher() : String
+    }
+
+    class Des {
+        + {static} lancer(nbDes : Integer, nbFaces : Integer) : Integer
+        + {static} lancerD20() : Integer
+        + {static} lancer4D4() : Integer
+    }
+
+    class Donjon {
+        - carte : Carte
+        - monstres : List<Monstre>
+        - joueurs : List<Joueur>
+        - ordreJeu : List<Personnage>
+        - personnageCourant : Integer
+        - estTermine : Boolean
+        - victoire : Boolean
+        - description : String
+
+        + <<create>> Donjon(description : String)
+        + preparerDonjon() : void
+        + demarrerCombat() : void
+        + determinerOrdreInitiative() : void
+        + tourSuivant() : Personnage
+        + executerAction(action : Action) : String
+        + estTermine() : Boolean
+        + estVictoire() : Boolean
+        + getDescription() : String
+        + ajouterMonstre(monstre : Monstre, position : Position) : void
+        + ajouterJoueur(joueur : Joueur, position : Position) : void
+        + ajouterEquipement(equipement : Equipement, position : Position) : void
+        + ajouterObstacle(position : Position) : void
+        + getPersonnageCourant() : Personnage
+        + getCarte() : Carte
+    }
+
+    enum Action {
+        ATTAQUER
+        DEPLACER
+        EQUIPER
+        RAMASSER
+        COMMENTER
+    }
+
+    class Partie {
+        - joueurs : List<Joueur>
+        - maitreDuJeu : MaitreDuJeu
+        - donjons : List<Donjon>
+        - donjonCourant : Integer
+        - estTerminee : Boolean
+        - victoire : Boolean
+
+        + <<create>> Partie(joueurs : List<Joueur>, maitreDuJeu : MaitreDuJeu)
+        + creerPersonnage(nom : String, race : Race, classe : Classe) : Joueur
+        + demarrerPartie() : void
+        + passerAuDonjonSuivant() : void
+        + estTerminee() : Boolean
+        + estVictoire() : Boolean
+        + getDonjonCourant() : Donjon
+    }
+}
+
+package MaitreDuJeu {
+    class MaitreDuJeu {
+        - nom : String
+
+        + <<create>> MaitreDuJeu(nom : String)
+        + creerDonjon() : Donjon
+        + creerMonstre(espece : String, numero : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer, portee : Integer, degats : String, classeArmure : Integer) : Monstre
+        + positionnerPersonnages(donjon : Donjon, joueurs : List<Joueur>) : void
+        + positionnerEquipements(donjon : Donjon) : void
+        + presenterContexte(donjon : Donjon) : String
+        + getNom() : String
+    }
+}
+
+package IHM {
+    class InterfaceConsole {
+        - scanner : Scanner
+        - partie : Partie
+
+        + <<create>> InterfaceConsole()
+        + demarrer() : void
+        + creerJoueurs() : List<Joueur>
+        + creerMaitreDuJeu() : MaitreDuJeu
+        + afficherEtatDonjon(donjon : Donjon) : void
+        + recupererAction() : Action
+        + afficherResultat(partie : Partie) : void
+    }
+}
+
+Joueur o-> "*\n-inventaire" Equipement : > possède
+Joueur o-> "*\n-equipementPorte" Equipement : > porte
+Joueur *--> "1\n-race" Personnage.Race
+Joueur *--> "1\n-classe" Personnage.Classe
+
+Partie o--> "*\n-joueurs" Joueur
+Partie o--> "1\n-maitreDuJeu" MaitreDuJeu
+Partie o--> "*\n-donjons" Donjon
+
+Donjon o--> "1\n-carte" Carte
+Donjon o--> "*\n-monstres" Monstre
+Donjon o--> "*\n-joueurs" Joueur
+Donjon o--> "*\n-ordreJeu" Personnage
+
+Carte o--> "*\n-equipements" Equipement
+Carte o--> "*\n-personnages" Personnage
+
+MaitreDuJeu ..> Monstre : > crée
+MaitreDuJeu ..> Donjon : > crée
+
+InterfaceConsole o--> "1\n-partie" Partie
 
 @enduml
