@@ -48,13 +48,19 @@ public class Arme implements Equipement
     @Override
     public void appliquerEffet(Joueur joueur)
     {
-        //A COMPLETERRRRRRRRRRRRRRRRRRRRRRRRRR
+        if (estArmeDeGuerre())
+        {
+
+        }
     }
 
     @Override
     public void retirerEffet(Joueur joueur)
     {
-        //A COMPLETERRRRRRRRRRRRRRRRRRRRRRRRRR
+        if (estArmeDeGuerre())
+        {
+
+        }
     }
 
     @Override

@@ -33,13 +33,18 @@ public class Armure implements Equipement{
     @Override
     public void appliquerEffet(Joueur joueur)
     {
-        //A COMPLETERRRRRRRRRRRRRRRRRRRRRRRRRR
-    }
+        if (estArmureLourde())
+        {
 
+        }
+    }
     @Override
     public void retirerEffet(Joueur joueur)
     {
-        //A COMPLETERRRRRRRRRRRRRRRRRRRRRRRRRR
+        if (estArmureLourde())
+        {
+
+        }
     }
 
     @Override

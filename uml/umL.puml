@@ -5,7 +5,7 @@ skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty members
 
-package Personnage {
+package personnage {
     abstract class Personnage {
         # nom : String
         # PV : Integer
@@ -28,10 +28,7 @@ package Personnage {
     }
 
     class Joueur extends Personnage {
-        - race : Race
-        - classe : Classe
         - inventaire : List<Equipement>
-        - equipementPorte : Map<TypeEquipement, Equipement>
 
         + <<create>> Joueur(nom : String, race : Race, classe : Classe)
         + equiper(equipement : Equipement) : void
@@ -61,7 +58,7 @@ package Personnage {
         + getNumero() : Integer
     }
 
-    package Race {
+    package race {
         interface Race {
             + appliquerBonus(joueur : Joueur) : void
             + getNom() : String
@@ -92,7 +89,7 @@ package Personnage {
         }
     }
 
-    package Classe {
+    package classe {
         interface Classe {
             + initialiserEquipement() : List<Equipement>
             + getPointsDeVieBase() : Integer
@@ -129,20 +126,20 @@ package Personnage {
     }
 }
 
-package Equipement {
+package equipement {
     enum TypeEquipement {
         ARME
         ARMURE
     }
 
-    interface Equipement {
+    interface Equipement <<interface>>{
         + getNom() : String
         + getType() : TypeEquipement
         + appliquerEffet(joueur : Joueur) : void
         + retirerEffet(joueur : Joueur) : void
     }
 
-    abstract class Armure implements Equipement {
+    abstract class Armure <<abstract>> implements Equipement {
         # nom : String
         # classeArmure : Integer
         # estArmureLourde : Boolean
@@ -156,7 +153,7 @@ package Equipement {
         + getNom() : String
     }
 
-    abstract class Arme implements Equipement {
+    abstract class Arme <<abstract>> implements Equipement {
         # nom : String
         # degats : String
         # portee : Integer
@@ -219,7 +216,7 @@ package Equipement {
     }
 }
 
-package Jeu {
+package jeu {
     class Position {
         - x : Integer
         - y : Integer
@@ -311,7 +308,7 @@ package Jeu {
     }
 }
 
-package MaitreDuJeu {
+package maitredujeu {
     class MaitreDuJeu {
         - nom : String
 
@@ -325,7 +322,7 @@ package MaitreDuJeu {
     }
 }
 
-package IHM {
+package ihm {
     class InterfaceConsole {
         - scanner : Scanner
         - partie : Partie
@@ -342,8 +339,8 @@ package IHM {
 
 Joueur o-> "*\n-inventaire" Equipement : > possède
 Joueur o-> "*\n-equipementPorte" Equipement : > porte
-Joueur *--> "1\n-race" Personnage.Race
-Joueur *--> "1\n-classe" Personnage.Classe
+Joueur *--> "1\n-race" Race
+Joueur *--> "1\n-classe" Classe
 
 Partie o--> "*\n-joueurs" Joueur
 Partie o--> "1\n-maitreDuJeu" MaitreDuJeu
