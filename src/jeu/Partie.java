@@ -15,7 +15,7 @@ public class Partie
     private boolean estTerminee;
     private boolean victoire;
 
-    public Partie (List<Joueur> joueurs, MaitreDuJeu maitreDuJeu,)
+    public Partie (List<Joueur> joueurs, MaitreDuJeu maitreDuJeu)
     {
         this.joueurs = joueurs;
         this.maitreDuJeu = maitreDuJeu;
@@ -26,5 +26,30 @@ public class Partie
         Joueur joueur = new Joueur(nom, race, classe);
         joueurs.add(joueur);
         return joueur;
+    }
+
+    public void demarrerPartie()
+    {
+        //A COMPLETER
+    }
+
+    public void passerAuDonjonSuivant()
+    {
+        // A COMPLETER
+    }
+
+    public boolean estTerminee()
+    {
+        return estTerminee;
+    }
+
+    public boolean estVictoire()
+    {
+        return victoire;
+    }
+
+    public Donjon getDonjonCourant()
+    {
+        return donjons.get(donjonCourant);
     }
 }
