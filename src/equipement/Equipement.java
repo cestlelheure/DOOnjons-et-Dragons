@@ -1,6 +1,6 @@
 package equipement;
 
-import personnage.Joueur;
+import Personnage.Joueur;
 
 public interface Equipement
 {

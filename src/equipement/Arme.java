@@ -1,16 +1,16 @@
 package equipement;
 
-import personnage.Joueur;
+import Personnage.Joueur;
 
 public abstract class Arme implements Equipement
 {
-    private String nom;
-    private String degats;
-    private int portee;
-    private Boolean estArmeDeGuerre;
-    private Boolean estArmeDistance;
+    protected String nom;
+    protected int degats;
+    protected int portee;
+    protected Boolean estArmeDeGuerre;
+    protected Boolean estArmeDistance;
 
-    public Arme(String nom, String degats, int portee)
+    public Arme(String nom, int degats, int portee)
     {
         this.nom = nom;
         this.degats = degats;
@@ -19,7 +19,7 @@ public abstract class Arme implements Equipement
         estArmeDistance = false;
     }
 
-    public String getDegats()
+    public int getDegats()
     {
         return degats;
     }

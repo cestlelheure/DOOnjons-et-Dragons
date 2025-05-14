@@ -19,7 +19,7 @@ import java.util.Map;
 public class Joueur extends Personnage {
     private Race race;
     private Classe classe;
-    private List<Equipement> inventaire;
+    protected List<Equipement> inventaire;
     private Map<TypeEquipement, Equipement> equipementPorte;
     private Position position;
 
@@ -48,7 +48,7 @@ public class Joueur extends Personnage {
         race.appliquerBonus(this);
 
         // Ajout de l'équipement initial à l'inventaire
-        List<Equipement> equipementInitial = classe.initialiserEquipement();
+        List<Equipement> equipementInitial = classe.initialiserEquipement(this);
         for (Equipement equipement : equipementInitial) {
             this.ramasserEquipement(equipement);
         }

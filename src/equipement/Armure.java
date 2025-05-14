@@ -1,12 +1,12 @@
 package equipement;
 
-import personnage.Joueur;
+import Personnage.Joueur;
 
 public abstract class Armure implements Equipement
 {
-    private String nom;
-    private int classeArmure;
-    private Boolean estArmureLourde;
+    protected String nom;
+    protected int classeArmure;
+    protected boolean estArmureLourde;
 
     public Armure(String nom, int classeArmure, Boolean estArmureLourde)
     {
@@ -26,7 +26,7 @@ public abstract class Armure implements Equipement
         return TypeEquipement.ARMURE;
     }
 
-    public Boolean estArmureLourde()
+    public boolean estArmureLourde()
     {
         return estArmureLourde;
     }

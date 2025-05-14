@@ -13,8 +13,16 @@ public class Des {
     public static int lancerD20() {
         return lancer(1, 20);
     }
-
     public static int lancer4D4() {
         return lancer(4, 4);
+    }
+    public static int lancer1D6() {
+        return lancer(1, 6);
+    }
+    public static int lancer1D8() {
+        return lancer(1, 8);
+    }
+    public static int lancer1D4() {
+        return lancer(1, 4);
     }
 }
