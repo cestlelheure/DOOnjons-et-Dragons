@@ -33,6 +33,6 @@ public class Position
 
     public int distanceDe(Position autre)
     {
-        return Math.sqrt(Math.pow(this.x - autre.getX(), 2) + Math.pow(this.y - autre.getY(), 2));
+        return (int) Math.sqrt(Math.pow(this.x - autre.getX(), 2) + Math.pow(this.y - autre.getY(), 2));
     }
 }
