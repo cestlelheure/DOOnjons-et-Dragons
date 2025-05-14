@@ -1,4 +1,4 @@
-package Personnage.Race;
+package personnage.race;
 
 public class Nain {
 }

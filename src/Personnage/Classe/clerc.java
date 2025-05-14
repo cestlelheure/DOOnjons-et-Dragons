@@ -1,4 +1,4 @@
-package Personnage.Classe;
+package personnage.classe;
 
-public class clerc {
+public class Clerc {
 }
