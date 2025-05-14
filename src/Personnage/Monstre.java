@@ -1,4 +1,4 @@
-package personnage;
+package Personnage;
 
 public class Monstre {
 }

@@ -1,8 +1,9 @@
 package jeu;
 
 import maitredujeu.MaitreDuJeu;
-import personnage.Joueur;
-import personnage.classe.Classe;
+import Personnage.Joueur;
+import Personnage.Classe.Classe;
+import Personnage.Race.Race;
 
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class Partie
         this.maitreDuJeu = maitreDuJeu;
     }
 
-    public Joueur creerPersonage(String nom, String race, Classe classe)
+    public Joueur creerPersonage(String nom, Race race, Classe classe)
     {
         Joueur joueur = new Joueur(nom, race, classe);
         joueurs.add(joueur);

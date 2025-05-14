@@ -1,15 +1,15 @@
-package personnage;
+package Personnage;
 
 import jeu.Position;
 
 public abstract class Personnage
 {
-    private String nom;
-    private int PV;
-    private int force;
-    private int dexterite;
-    private int vitesse;
-    private int initiative;
+    protected String nom;
+    protected int PV;
+    protected int force;
+    protected int dexterite;
+    protected int vitesse;
+    protected int initiative;
 
     public int attaquer(Personnage cible)
     {
@@ -17,7 +17,7 @@ public abstract class Personnage
         return 0;
     }
 
-    public void subirDegats(int degats)
+    public void recevoirDegats(int degats)
     {
         this.PV -= degats;
     }
@@ -29,32 +29,32 @@ public abstract class Personnage
 
     public Boolean estVivant()
     {
-        return PV > 0;
+        return this.PV > 0;
     }
 
     public int getInitiative()
     {
-        return initiative;
+        return this.initiative;
     }
 
     public int getVitesse()
     {
-        return vitesse;
+        return this.vitesse;
     }
 
     public int getForce()
     {
-        return force;
+        return this.force;
     }
 
     public int getDexterite()
     {
-        return dexterite;
+        return this.dexterite;
     }
 
     public Position getPosition()
     {
-        return position;
+        return this.position;
     }
 
     public void setPosition(Position position)
@@ -64,6 +64,6 @@ public abstract class Personnage
 
     public String getNom()
     {
-        return nom;
+        return this.nom;
     }
 }
