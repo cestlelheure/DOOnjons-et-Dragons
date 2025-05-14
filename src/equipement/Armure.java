@@ -1,4 +1,50 @@
 package equipement;
 
-public class Armure {
+import personnage.Joueur;
+
+public class Armure implements Equipement{
+    private String nom;
+    private int classeArmure;
+    private Boolean estArmureLourde;
+
+    public Armure(String nom, int classeArmure, Boolean estArmureLourde)
+    {
+        this.nom = nom;
+        this.classeArmure = classeArmure;
+        this.estArmureLourde = estArmureLourde;
+    }
+
+    public int getClasseArmure()
+    {
+        return classeArmure;
+    }
+
+    @Override
+    public TypeEquipement getType()
+    {
+        return TypeEquipement.ARMURE;
+    }
+
+    public Boolean estArmureLourde()
+    {
+        return estArmureLourde;
+    }
+
+    @Override
+    public void appliquerEffet(Joueur joueur)
+    {
+        //A COMPLETERRRRRRRRRRRRRRRRRRRRRRRRRR
+    }
+
+    @Override
+    public void retirerEffet(Joueur joueur)
+    {
+        //A COMPLETERRRRRRRRRRRRRRRRRRRRRRRRRR
+    }
+
+    @Override
+    public String getNom()
+    {
+        return nom;
+    }
 }

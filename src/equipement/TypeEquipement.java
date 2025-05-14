@@ -1,4 +1,7 @@
 package equipement;
 
-public class TypeEquipement {
+public enum TypeEquipement {
+    ARME,
+    ARMURE
 }
+
