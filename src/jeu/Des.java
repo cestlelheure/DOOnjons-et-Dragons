@@ -1,4 +1,20 @@
 package jeu;
 
 public class Des {
+
+    public static int lancer(int nbDes, int nbFaces) {
+        int total = 0;
+        for (int i = 0; i < nbDes; i++) {
+            total += (int) (Math.random() * nbFaces) + 1;
+        }
+        return total;
+    }
+
+    public static int lancerD20() {
+        return lancer(1, 20);
+    }
+
+    public static int lancer4D4() {
+        return lancer(4, 4);
+    }
 }

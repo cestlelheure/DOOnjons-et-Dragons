@@ -2,7 +2,7 @@ package equipement;
 
 import personnage.Joueur;
 
-public class Arme implements Equipement
+public abstract class Arme implements Equipement
 {
     private String nom;
     private String degats;

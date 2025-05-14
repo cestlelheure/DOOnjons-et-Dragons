@@ -28,8 +28,6 @@ package personnage {
     }
 
     class Joueur extends Personnage {
-        - inventaire : List<Equipement>
-
         + <<create>> Joueur(nom : String, race : Race, classe : Classe)
         + equiper(equipement : Equipement) : void
         + ramasserEquipement(equipement : Equipement) : void

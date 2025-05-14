@@ -2,7 +2,8 @@ package equipement;
 
 import personnage.Joueur;
 
-public class Armure implements Equipement{
+public abstract class Armure implements Equipement
+{
     private String nom;
     private int classeArmure;
     private Boolean estArmureLourde;

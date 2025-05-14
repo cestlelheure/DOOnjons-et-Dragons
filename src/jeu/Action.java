@@ -1,4 +1,10 @@
 package jeu;
 
-public class Action {
+public enum Action
+{
+    ATTAQUER,
+    DEPLACER,
+    EQUIPER,
+    RAMASSER,
+    COMMENTER
 }
