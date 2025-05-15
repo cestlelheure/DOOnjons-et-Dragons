@@ -1,6 +1,6 @@
-package Personnage.Race;
+package personnage.race;
 
-import Personnage.Joueur;
+import personnage.Joueur;
 
 public class Humain implements Race {
 

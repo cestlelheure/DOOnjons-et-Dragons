@@ -1,11 +1,11 @@
-package Personnage;
+package personnage;
 
-import Personnage.Classe.Classe;
+import personnage.classe.Classe;
 import equipement.Equipement;
 import equipement.TypeEquipement;
 import equipement.Arme;
 import jeu.Position;
-import Personnage.Race.Race;
+import personnage.race.Race;
 import jeu.Des;
 
 import java.util.ArrayList;

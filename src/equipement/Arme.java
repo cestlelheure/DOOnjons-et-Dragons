@@ -1,6 +1,6 @@
 package equipement;
 
-import Personnage.Joueur;
+import personnage.Joueur;
 
 public abstract class Arme implements Equipement
 {
@@ -35,12 +35,12 @@ public abstract class Arme implements Equipement
         return TypeEquipement.ARME;
     }
 
-    public Boolean estArmeDeGuerre()
+    public boolean estArmeDeGuerre()
     {
         return estArmeDeGuerre;
     }
 
-    public Boolean estArmeDistance()
+    public boolean estArmeDistance()
     {
         return estArmeDistance;
     }
@@ -50,7 +50,8 @@ public abstract class Arme implements Equipement
     {
         if (estArmeDeGuerre())
         {
-
+            joueur.vitesse -= 2;
+            joueur.force += 4;
         }
     }
 
@@ -59,7 +60,8 @@ public abstract class Arme implements Equipement
     {
         if (estArmeDeGuerre())
         {
-
+            joueur.vitesse += 2;
+            joueur.force -= 4;
         }
     }
 

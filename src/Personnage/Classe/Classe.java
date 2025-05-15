@@ -1,7 +1,7 @@
-package Personnage.Classe;
+package personnage.classe;
 
 import equipement.Equipement;
-import Personnage.Joueur;
+import personnage.Joueur;
 
 import java.util.List;
 

@@ -1,11 +1,11 @@
-package Personnage.Classe;
+package personnage.classe;
 
 import equipement.*;
-import Personnage.Joueur;
+import personnage.Joueur;
 
 import java.util.List;
 
-public class magicien implements Classe{
+public class Magicien implements Classe{
 
     @Override
     public List<Equipement> initialiserEquipement(Joueur joueur){

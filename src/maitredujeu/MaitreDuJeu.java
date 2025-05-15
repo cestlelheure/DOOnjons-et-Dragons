@@ -17,7 +17,7 @@ public class MaitreDuJeu {
     public Donjon creerDonjon()
     {
         // A COMPLETER
-        return new Donjon();
+        return new Donjon("");
     }
 
     public Monstre creerMonstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, String degats, int classeArmure)
