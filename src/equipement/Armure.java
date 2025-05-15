@@ -1,6 +1,6 @@
 package equipement;
 
-import Personnage.Joueur;
+import personnage.Joueur;
 
 public abstract class Armure implements Equipement
 {
@@ -36,15 +36,16 @@ public abstract class Armure implements Equipement
     {
         if (estArmureLourde())
         {
-
+            joueur.vitesse -= 4;
         }
     }
+
     @Override
     public void retirerEffet(Joueur joueur)
     {
         if (estArmureLourde())
         {
-
+            joueur.vitesse += 4;
         }
     }
 

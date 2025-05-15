@@ -1,4 +1,4 @@
-package Personnage;
+package personnage;
 
 import equipement.Armure;
 import equipement.Equipement;
@@ -9,12 +9,12 @@ import java.util.Map;
 
 public abstract class Personnage
 {
-    protected String nom;
-    protected int PV;
-    protected int force;
-    protected int dexterite;
-    protected int vitesse;
-    protected int initiative;
+    public String nom;
+    public int PV;
+    public int force;
+    public int dexterite;
+    public int vitesse;
+    public int initiative;
 
     public void recevoirDegats(int degats)
     {

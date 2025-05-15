@@ -1,7 +1,7 @@
 package jeu;
 
 import maitredujeu.MaitreDuJeu;
-import Personnage.Joueur;
+import personnage.Joueur;
 import Personnage.Classe.Classe;
 import Personnage.Race.Race;
 

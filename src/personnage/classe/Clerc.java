@@ -1,12 +1,12 @@
-package Personnage.Classe;
+package personnage.classe;
 
 import equipement.Equipement;
 import equipement.*;
-import Personnage.Joueur;
+import personnage.Joueur;
 
 import java.util.List;
 
-public class clerc implements Classe{
+public class Clerc implements Classe{
 
     @Override
     public List<Equipement> initialiserEquipement(Joueur joueur){

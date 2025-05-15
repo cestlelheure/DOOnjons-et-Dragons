@@ -1,4 +1,4 @@
-package Personnage;
+package personnage;
 
 import equipement.Arme;
 import equipement.Equipement;
