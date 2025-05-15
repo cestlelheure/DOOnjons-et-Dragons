@@ -1,6 +1,11 @@
 package Personnage;
 
+import equipement.Armure;
+import equipement.Equipement;
+import equipement.TypeEquipement;
 import jeu.Position;
+
+import java.util.Map;
 
 public abstract class Personnage
 {
@@ -10,12 +15,6 @@ public abstract class Personnage
     protected int dexterite;
     protected int vitesse;
     protected int initiative;
-
-    public int attaquer(Personnage cible)
-    {
-        //A COMPLETERRRRRRR
-        return 0;
-    }
 
     public void recevoirDegats(int degats)
     {
@@ -27,7 +26,7 @@ public abstract class Personnage
         //A COMPLETERRRRRRR
     }
 
-    public Boolean estVivant()
+    public boolean estVivant()
     {
         return this.PV > 0;
     }
@@ -65,5 +64,20 @@ public abstract class Personnage
     public String getNom()
     {
         return this.nom;
+    }
+
+    public int getClasseArmure() {
+        for (Map.Entry<TypeEquipement, Equipement> entry : equipementPorte.entrySet()) {
+            TypeEquipement type = entry.getKey();
+            Equipement equipement = entry.getValue();
+
+            if (type == TypeEquipement.ARMURE && equipement instanceof Armure) {
+                Armure armure = (Armure) equipement;
+                int classeArmure = armure.getClasseArmure(); // ou un autre type selon ton modèle
+                return classeArmure;
+
+            }
+        }
+        return 0;
     }
 }

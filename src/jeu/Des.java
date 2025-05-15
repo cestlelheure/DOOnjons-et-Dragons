@@ -10,7 +10,7 @@ public class Des {
         return total;
     }
 
-    public static int lancerD20() {
+    public static int lancer1D20() {
         return lancer(1, 20);
     }
     public static int lancer4D4() {
