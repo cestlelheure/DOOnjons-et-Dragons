@@ -31,6 +31,7 @@ public class Partie
 
     public void demarrerPartie()
     {
+
         //A COMPLETER
     }
 

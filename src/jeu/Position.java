@@ -23,9 +23,8 @@ public class Position
 
     public boolean equals(Object autre)
     {
-        if (autre instanceof Position)
+        if (autre instanceof Position autrePosition)
         {
-            Position autrePosition = (Position) autre;
             return this.x == autrePosition.getX() && this.y == autrePosition.getY();
         }
         return false;

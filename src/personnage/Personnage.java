@@ -1,11 +1,6 @@
 package personnage;
 
-import equipement.Armure;
-import equipement.Equipement;
-import equipement.TypeEquipement;
 import jeu.Position;
-
-import java.util.Map;
 
 public abstract class Personnage
 {

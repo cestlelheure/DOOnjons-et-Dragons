@@ -4,9 +4,9 @@ import personnage.Joueur;
 
 public abstract class Armure implements Equipement
 {
-    protected String nom;
-    protected int classeArmure;
-    protected boolean estArmureLourde;
+    private String nom;
+    private int classeArmure;
+    private boolean estArmureLourde;
 
     public Armure(String nom, int classeArmure, Boolean estArmureLourde)
     {

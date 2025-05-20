@@ -13,8 +13,9 @@ package personnage {
         # dexterite : Integer
         # vitesse : Integer
         # initiative : Integer
+        # position : Position
+        # classeArmure : Integer
 
-        + {abstract} attaquer(cible : Personnage) : Integer
         + recevoirDegats(degats : Integer) : void
         + seDeplacer(distance : Integer) : void
         + estVivant() : Boolean
@@ -25,35 +26,49 @@ package personnage {
         + getPosition() : Position
         + setPosition(position : Position) : void
         + getNom() : String
+        + getClasseArmure() : Integer
     }
 
     class Joueur extends Personnage {
+        - race : Race
+        - classe : Classe
+        # inventaire : List<Equipement>
+        - equipementPorte : Map<TypeEquipement, Equipement>
+
         + <<create>> Joueur(nom : String, race : Race, classe : Classe)
         + equiper(equipement : Equipement) : void
         + ramasserEquipement(equipement : Equipement) : void
-        + attaquer(cible : Personnage) : Integer
-        + lancerJetAttaque() : Integer
-        + lancerJetDegats(arme : Arme) : Integer
-        + getClasseArmure() : Integer
+        + attaquer(cible : Monstre) : Integer
+        + estDistance() : Boolean
         + getInventaire() : List<Equipement>
         + getEquipementPorte() : Map<TypeEquipement, Equipement>
+        + getForce() : Integer
+        + setForce(force : Integer) : void
+        + getDexterite() : Integer
+        + setDexterite(dexterite : Integer) : void
+        + getVitesse() : Integer
+        + setVitesse(vitesse : Integer) : void
+        + getInitiative() : Integer
+        + setInitiative(initiative : Integer) : void
+        + getPV() : Integer
+        + setPV(pv : Integer) : void
+        + getPortee() : Integer
+        + getClasseArmure() : Integer
     }
 
     class Monstre extends Personnage {
         - espece : String
         - numero : Integer
         - portee : Integer
-        - degats : String
-        - classeArmure : Integer
+        - degats : Integer
 
-        + <<create>> Monstre(espece : String, numero : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer, portee : Integer, degats : String, classeArmure : Integer)
+        + <<create>> Monstre(espece : String, numero : Integer, PV : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer, portee : Integer, degats : Integer, classeArmure : Integer)
         + attaquer(cible : Personnage) : Integer
-        + lancerJetAttaque() : Integer
-        + lancerJetDegats() : Integer
         + getClasseArmure() : Integer
         + getPortee() : Integer
         + getEspece() : String
         + getNumero() : Integer
+        + estMelee() : Boolean
     }
 
     package race {
@@ -89,35 +104,35 @@ package personnage {
 
     package classe {
         interface Classe {
-            + initialiserEquipement() : List<Equipement>
+            + initialiserEquipement(joueur : Joueur) : List<Equipement>
             + getPointsDeVieBase() : Integer
             + getNom() : String
         }
 
         class Clerc implements Classe {
             + <<create>> Clerc()
-            + initialiserEquipement() : List<Equipement>
+            + initialiserEquipement(joueur : Joueur) : List<Equipement>
             + getPointsDeVieBase() : Integer
             + getNom() : String
         }
 
         class Guerrier implements Classe {
             + <<create>> Guerrier()
-            + initialiserEquipement() : List<Equipement>
+            + initialiserEquipement(joueur : Joueur) : List<Equipement>
             + getPointsDeVieBase() : Integer
             + getNom() : String
         }
 
         class Magicien implements Classe {
             + <<create>> Magicien()
-            + initialiserEquipement() : List<Equipement>
+            + initialiserEquipement(joueur : Joueur) : List<Equipement>
             + getPointsDeVieBase() : Integer
             + getNom() : String
         }
 
         class Roublard implements Classe {
             + <<create>> Roublard()
-            + initialiserEquipement() : List<Equipement>
+            + initialiserEquipement(joueur : Joueur) : List<Equipement>
             + getPointsDeVieBase() : Integer
             + getNom() : String
         }
@@ -138,9 +153,9 @@ package equipement {
     }
 
     abstract class Armure <<abstract>> implements Equipement {
-        # nom : String
-        # classeArmure : Integer
-        # estArmureLourde : Boolean
+        - nom : String
+        - classeArmure : Integer
+        - estArmureLourde : Boolean
 
         + <<create>> Armure(nom : String, classeArmure : Integer, estArmureLourde : Boolean)
         + getClasseArmure() : Integer
@@ -153,13 +168,13 @@ package equipement {
 
     abstract class Arme <<abstract>> implements Equipement {
         # nom : String
-        # degats : String
+        # degats : Integer
         # portee : Integer
         # estArmeDeGuerre : Boolean
         # estArmeDistance : Boolean
 
-        + <<create>> Arme(nom : String, degats : String, portee : Integer, estArmeDeGuerre : Boolean, estArmeDistance : Boolean)
-        + getDegats() : String
+        + <<create>> Arme(nom : String, degats : Integer, portee : Integer)
+        + getDegats() : Integer
         + getPortee() : Integer
         + getType() : TypeEquipement
         + estArmeDeGuerre() : Boolean
@@ -251,6 +266,7 @@ package jeu {
         + {static} lancer(nbDes : Integer, nbFaces : Integer) : Integer
         + {static} lancerD20() : Integer
         + {static} lancer4D4() : Integer
+        + {static} lancer1D20() : Integer
     }
 
     class Donjon {
@@ -312,9 +328,9 @@ package maitredujeu {
 
         + <<create>> MaitreDuJeu(nom : String)
         + creerDonjon() : Donjon
-        + creerMonstre(espece : String, numero : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer, portee : Integer, degats : String, classeArmure : Integer) : Monstre
+        + creerMonstre(espece : String, numero : Integer, PV : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer, portee : Integer, degats : Integer, classeArmure : Integer) : Monstre
         + positionnerPersonnages(donjon : Donjon, joueurs : List<Joueur>) : void
-        + positionnerEquipements(donjon : Donjon) : void
+        + positionnerEquipement(donjon : Donjon) : void
         + presenterContexte(donjon : Donjon) : String
         + getNom() : String
     }
