@@ -9,14 +9,14 @@ public class Monstre extends Personnage{
     private String espece;
     private int numero;
     private int portee;
-    private int classeArmure;
+    private int degats;
 
-    public Monstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, String degats, int classeArmure) {
+    public Monstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int degats, int classeArmure) {
         super();
         this.espece = espece;
         this.numero = numero;
         this.portee = portee;
-        this.degats = Integer.parseInt(degats);
+        this.degats = degats;
         this.classeArmure = classeArmure;
 
         this.PV = PV;
@@ -28,6 +28,9 @@ public class Monstre extends Personnage{
     }
 
     public int attaquer(Personnage cible) {
+        if(this.getPosition().distanceDe(cible.getPosition()) > this.getPortee()){
+            return 0;
+        }
         int degats = Des.lancer1D20();
         if(estMelee()){
             degats += Des.lancer(1, this.force);
@@ -65,6 +68,9 @@ public class Monstre extends Personnage{
     }
 
     public boolean estMelee() {
-        return this.force = 0 ? false : true;
+        if(this.getForce() == 0){
+            return false;
+        }
+        return true;
     }
 }

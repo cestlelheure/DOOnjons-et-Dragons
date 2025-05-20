@@ -20,10 +20,10 @@ public class MaitreDuJeu {
         return new Donjon("");
     }
 
-    public Monstre creerMonstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, String degats, int classeArmure)
+    public Monstre creerMonstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int degats, int classeArmure)
     {
         // A COMPLETER
-        return new Monstre();
+        return new Monstre(espece, numero, PV, force, dexterite, vitesse, initiative, portee, degats, classeArmure);
     }
 
     public void positionnerPersonnages(Donjon donjon, List<Joueur> joueurs)

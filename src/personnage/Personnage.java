@@ -15,6 +15,8 @@ public abstract class Personnage
     public int dexterite;
     public int vitesse;
     public int initiative;
+    public Position position;
+    public int classeArmure;
 
     public void recevoirDegats(int degats)
     {
@@ -67,17 +69,6 @@ public abstract class Personnage
     }
 
     public int getClasseArmure() {
-        for (Map.Entry<TypeEquipement, Equipement> entry : equipementPorte.entrySet()) {
-            TypeEquipement type = entry.getKey();
-            Equipement equipement = entry.getValue();
-
-            if (type == TypeEquipement.ARMURE && equipement instanceof Armure) {
-                Armure armure = (Armure) equipement;
-                int classeArmure = armure.getClasseArmure(); // ou un autre type selon ton modèle
-                return classeArmure;
-
-            }
-        }
-        return 0;
+        return this.classeArmure;
     }
 }

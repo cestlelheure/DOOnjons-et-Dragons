@@ -25,4 +25,8 @@ public class Des {
     public static int lancer1D4() {
         return lancer(1, 4);
     }
+    public static int lancer2D6() {
+        return lancer(2, 6);
+    }
+
 }

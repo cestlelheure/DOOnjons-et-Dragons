@@ -1,9 +1,9 @@
-package Personnage;
+package personnage;
 
-import Personnage.Classe.Classe;
+import personnage.classe.Classe;
 import equipement.*;
 import jeu.Position;
-import Personnage.Race.Race;
+import personnage.race.Race;
 import jeu.Des;
 
 import java.util.ArrayList;
@@ -58,11 +58,16 @@ public class Joueur extends Personnage {
 
 
     public int attaquer(Monstre cible) {
-        int degats = Des.lancer1D20();
-        /*if(getPortee > (this.position - cible.getPosition()){
+        if(this.getPosition().distanceDe(cible.getPosition()) > this.getPortee()){
             return 0;
-        }*/
-        estDistance() ? degats += Des.lancer(1, this.dexterite) : degats += Des.lancer(1, this.force);
+        }
+        int degats = Des.lancer1D20();
+        if(estDistance()){
+            degats += Des.lancer(1, this.force);
+        }
+        else{
+            degats += Des.lancer(1, this.dexterite);
+        }
 
         if(degats > cible.getClasseArmure()){
             degats -= cible.getClasseArmure();
@@ -95,6 +100,7 @@ public class Joueur extends Personnage {
                 return estDistance;
             }
         }
+        return false;
     }
 
     public List<Equipement> getInventaire() {
@@ -148,4 +154,35 @@ public class Joueur extends Personnage {
     public void setPV(Integer pv) {
         this.PV = pv;
     }
+
+    public int getPortee(){
+        for (Map.Entry<TypeEquipement, Equipement> entry : equipementPorte.entrySet()) {
+            TypeEquipement type = entry.getKey();
+            Equipement equipement = entry.getValue();
+
+            if (type == TypeEquipement.ARME && equipement instanceof Arme) {
+                Arme arme = (Arme) equipement;
+                int portee = arme.getPortee(); // ou un autre type selon ton modèle
+                return portee;
+            }
+        }
+        return 0;
+    }
+
+    @Override
+    public int getClasseArmure() {
+        for (Map.Entry<TypeEquipement, Equipement> entry : equipementPorte.entrySet()) {
+            TypeEquipement type = entry.getKey();
+            Equipement equipement = entry.getValue();
+
+            if (type == TypeEquipement.ARMURE && equipement instanceof Armure) {
+                Armure armure = (Armure) equipement;
+                int classeArmure = armure.getClasseArmure(); // ou un autre type selon ton modèle
+                return classeArmure;
+
+            }
+        }
+        return 0;
+    }
+
 }
