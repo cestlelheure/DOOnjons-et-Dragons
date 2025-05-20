@@ -54,4 +54,8 @@ public class Partie
     {
         return donjons.get(donjonCourant);
     }
+
+    public List<Joueur> getJoueurs() {
+        return joueurs;
+    }
 }

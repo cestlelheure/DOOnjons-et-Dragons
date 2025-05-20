@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import equipement.EpeeLongue;
 import equipement.Equipement;
 import jeu.Carte;
@@ -9,6 +10,17 @@ import personnage.race.Elfe;
 
 import java.util.HashMap;
 import java.util.HashSet;
+=======
+import equipement.*;
+import personnage.*;
+import ihm.InterfaceConsole;
+import jeu.*;
+import maitredujeu.MaitreDuJeu;
+
+import java.util.ArrayList;
+import java.util.List;
+
+>>>>>>> d670ccf ("Début de l'interface de la console et màj de certaines classes")
 
 public class Main {
     public static void main(String[] args) {
@@ -31,5 +43,16 @@ public class Main {
 
         // Affichage de la carte
         System.out.println(carte.afficher());
+    }
+
+    public static void lancerJeu(){
+        // Créer une instance de la partie
+        Partie partie = new Partie(new ArrayList<>(), null);
+
+        // Créer une instance de l'interface console
+        InterfaceConsole interfaceConsole = new InterfaceConsole(partie);
+
+        // Démarrer le jeu
+        interfaceConsole.demarrer();
     }
 }

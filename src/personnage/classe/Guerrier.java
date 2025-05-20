@@ -28,5 +28,4 @@ public class Guerrier implements Classe{
     public String getNom(){
         return "guerrier";
     }
-
 }

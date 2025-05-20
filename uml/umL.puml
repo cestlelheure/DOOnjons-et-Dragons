@@ -212,6 +212,10 @@ package equipement {
         + <<create>> EpeeLongue()
     }
 
+    class EpeeADeuxMains extends Arme {
+            + <<create>> EpeeLongue()
+        }
+
     class Rapiere extends Arme {
         + <<create>> Rapiere()
     }

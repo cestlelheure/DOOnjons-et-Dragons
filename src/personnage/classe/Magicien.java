@@ -26,5 +26,4 @@ public class Magicien implements Classe{
     public String getNom(){
         return "magicien";
     }
-
 }
