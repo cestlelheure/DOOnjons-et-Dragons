@@ -1,6 +1,7 @@
 package ihm;
 
 import jeu.Action;
+import jeu.Des;
 import jeu.Partie;
 import maitredujeu.MaitreDuJeu;
 import personnage.Joueur;
@@ -24,7 +25,15 @@ public class InterfaceConsole {
         List<Joueur> joueurs = creerJoueur();
         partie = new Partie(joueurs, maitreDuJeu);
         this.afficherStats();
-
+        maitreDuJeu.MenuMJ();
+        for(int i = 0; i < partie.getJoueurs().size(); i++){
+            Joueur joueur = partie.getJoueurs().get(i);
+            System.out.println(joueur.getNom() + " lance 1D20 pour déterminer l'initiative !");
+            joueur.setInitiative(joueur.getInitiative() + Des.lancer1D20());
+            System.out.println("L'initiative de " + partie.getJoueurs().get(i).getNom() + " est maintenant de : " + joueur.getInitiative());
+        }
+        System.out.println("L'initiative est déterminée, voici l'ordre des joueurs : ");
+        this.recupererAction();
     }
 
     public List<Joueur> creerJoueur() {
@@ -91,6 +100,7 @@ public class InterfaceConsole {
             System.out.println(BOLD_RED + "Armure : " + WHITE + joueur.getClasseArmure() + RESET);
             System.out.println(BOLD_RED + "Inventaire : " + WHITE + joueur.getInventaire() + RESET);
             System.out.println(BOLD_RED + "Équipement : " + WHITE + joueur.getEquipementPorte() + RESET);
+            System.out.println(BOLD_RED + "Initiative : " + WHITE + joueur.getInitiative() + RESET);
             if (i < partie.getJoueurs().size() - 1) {
                 System.out.println(BOLD_RED + "------------------------------" + RESET);
             }
@@ -107,14 +117,30 @@ public class InterfaceConsole {
         return "";
     }
 
-    public String recupererAction(){
-        System.out.println("Entrez l'action à effectuer : ");
-        System.out.println("1. Attaquer");
-        System.out.println("2. Se déplacer");
-        System.out.println("3. S'équiper");
-        System.out.println("4. Commenter");
-        return scanner.nextLine();
+public Action recupererAction() {
+    while (true) {
+        try {
+            System.out.println("Entrez l'action à effectuer : ");
+            System.out.println("1. Attaquer");
+            System.out.println("2. Se déplacer");
+            System.out.println("3. S'équiper");
+            System.out.println("4. Commenter");
+            String input = scanner.nextLine().trim();
+            int choix = Integer.parseInt(input);
+            return switch (choix) {
+                case 1 -> Action.ATTAQUER;
+                case 2 -> Action.DEPLACER;
+                case 3 -> Action.EQUIPER;
+                case 4 -> Action.COMMENTER;
+                default -> throw new IllegalArgumentException("Choix invalide.");
+            };
+        } catch (NumberFormatException e) {
+            System.out.println("Entrée invalide. Veuillez entrer un nombre entre 1 et 4.");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
     }
+}
 
     public void afficherResultat(){
     }

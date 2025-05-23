@@ -2,6 +2,7 @@ package jeu;
 
 import maitredujeu.MaitreDuJeu;
 import personnage.Joueur;
+import personnage.Personnage;
 import personnage.classe.Classe;
 import personnage.race.Race;
 
@@ -10,6 +11,7 @@ import java.util.List;
 public class Partie
 {
     private List<Joueur> joueurs;
+    private List<Personnage> personnages;
     private MaitreDuJeu maitreDuJeu;
     private List<Donjon> donjons;
     private int donjonCourant;
@@ -53,4 +55,13 @@ public class Partie
     public List<Joueur> getJoueurs() {
         return joueurs;
     }
+
+    public MaitreDuJeu getMaitreDuJeu() {
+        return maitreDuJeu;
+    }
+
+    public List<Personnage> getPersonnages() {
+        return personnages;
+    }
+
 }

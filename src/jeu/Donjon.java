@@ -5,13 +5,14 @@ import personnage.Joueur;
 import personnage.Monstre;
 import personnage.Personnage;
 
+import java.util.HashMap;
 import java.util.List;
 
 public class Donjon {
     private Carte carte;
-    private List<Monstre> monstres;
-    private List<Joueur> joueurs;
+    private List<Position> positions;
     private List<Personnage> ordreJeu;
+    private HashMap<Position, Equipement> equipement;
     private int personnageCourant;
     private boolean estTermine;
     private boolean victoire;
@@ -20,7 +21,6 @@ public class Donjon {
     public Donjon(String description)
     {
         this.description = description;
-        // A COMPLETER
     }
 
     public void preparerDonjon()
@@ -90,8 +90,14 @@ public class Donjon {
         return ordreJeu.get(personnageCourant);
     }
 
+
     public Carte getCarte()
     {
         return carte;
+    }
+
+    public List<Position> getPositions()
+    {
+        return positions;
     }
 }

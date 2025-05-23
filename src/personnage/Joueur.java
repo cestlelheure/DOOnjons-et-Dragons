@@ -5,6 +5,7 @@ import equipement.*;
 import jeu.Position;
 import personnage.race.Race;
 import jeu.Des;
+import sort.Sort;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,11 +13,12 @@ import java.util.List;
 import java.util.Map;
 
 public class Joueur extends Personnage {
-    private Race race;
-    private Classe classe;
+    private final Race race;
+    private final Classe classe;
     private List<Equipement> inventaire;
     private Map<String, Equipement> equipementPorte;
     private Position position;
+    private List<Sort> m_sortsConnus;
 
     public Joueur(String nom, Race race, Classe classe) {
         super();
@@ -28,11 +30,10 @@ public class Joueur extends Personnage {
 
         this.PV = classe.getPointsDeVieBase();
         this.PVMax = classe.getPointsDeVieBase();
-        this.force = Des.lancer4D4();
-        this.dexterite = Des.lancer4D4();
-        this.vitesse = Des.lancer4D4();
-        this.initiative = Des.lancer4D4();
-
+        this.force = Des.lancer4D4() + 3;
+        this.dexterite = Des.lancer4D4() + 3;
+        this.vitesse = Des.lancer4D4() + 3;
+        this.initiative = Des.lancer4D4() + 3;
         race.appliquerBonus(this);
         classe.initialiserEquipement(this);
     }
