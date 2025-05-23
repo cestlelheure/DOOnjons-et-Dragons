@@ -2,12 +2,11 @@ package personnage;
 
 import equipement.Arme;
 import equipement.Equipement;
-import equipement.TypeEquipement;
 import jeu.Des;
 
 public class Monstre extends Personnage{
-    private String espece;
-    private int numero;
+    private final String espece;
+    private final int numero;
     private int portee;
     private int degats;
 

@@ -1,30 +1,22 @@
-<<<<<<< HEAD
-import equipement.EpeeLongue;
-import equipement.Equipement;
-import jeu.Carte;
-import jeu.Position;
-import personnage.Joueur;
-import personnage.Monstre;
-import personnage.classe.Guerrier;
-import personnage.race.Elfe;
 
-import java.util.HashMap;
-import java.util.HashSet;
-=======
 import equipement.*;
 import personnage.*;
 import ihm.InterfaceConsole;
 import jeu.*;
 import maitredujeu.MaitreDuJeu;
+import personnage.race.*;
+import personnage.classe.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
->>>>>>> d670ccf ("Début de l'interface de la console et màj de certaines classes")
 
 public class Main {
     public static void main(String[] args) {
         // Création d'une carte
+        Partie partie = new Partie(new ArrayList<>(), null);
+        InterfaceConsole interfaceConsole = new InterfaceConsole(partie);
+        interfaceConsole.demarrer();
         Carte carte = new Carte(25, 25);
 
         // Ajout d'obstacles

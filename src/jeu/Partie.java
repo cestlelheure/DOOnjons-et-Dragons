@@ -29,11 +29,6 @@ public class Partie
         return joueur;
     }
 
-    public void demarrerPartie()
-    {
-
-        //A COMPLETER
-    }
 
     public void passerAuDonjonSuivant()
     {

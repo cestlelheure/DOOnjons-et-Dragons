@@ -11,7 +11,7 @@ import java.util.Scanner;
 import java.util.List;
 
 public class InterfaceConsole {
-    private Scanner scanner;
+    private final Scanner scanner;
     private Partie partie;
 
     public InterfaceConsole(Partie partie) {
@@ -23,20 +23,78 @@ public class InterfaceConsole {
         MaitreDuJeu maitreDuJeu = creerMaitreDuJeu();
         List<Joueur> joueurs = creerJoueur();
         partie = new Partie(joueurs, maitreDuJeu);
+        this.afficherStats();
+
     }
 
-    public List<Joueur> creerJoueur(){
-        System.out.println("Entrez le nombre de joueurs : ");
-        int nombreJoueurs = scanner.nextInt();
-        for(int i = 0; i < nombreJoueurs; i++){
-            System.out.println("Entrez le nom du joueur " + (i+1) + " : ");
-            String nom = scanner.nextLine();
-            System.out.println("Entrez la race de " + nom + " : ");
-            Race race = Race.fromString(scanner.nextLine());
-            System.out.println("Entrez la classe de " + nom + " : ");
-            Classe classe = Classe.fromString(scanner.nextLine());
+    public List<Joueur> creerJoueur() {
+        System.out.println("Entrez le nombre de joueurs (3 à 5) : ");
+        int nombreJoueurs = 0;
+        while (nombreJoueurs < 3 || nombreJoueurs > 5) {
+            try {
+                nombreJoueurs = Integer.parseInt(scanner.nextLine());
+                if (nombreJoueurs < 3 || nombreJoueurs > 5) {
+                    System.out.println("Veuillez entrer un nombre entre 3 et 5.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Entrée invalide. Veuillez entrer un nombre entier.");
+            }
         }
+
+        for (int i = 0; i < nombreJoueurs; i++) {
+            System.out.print("Entrez le nom du joueur " + (i + 1) + " : ");
+            String nom = scanner.nextLine().trim();
+            if (nom.isEmpty()) {
+                System.out.println("Le nom ne peut pas être vide.");
+                i--;
+                continue;
+            }
+            Race race = null;
+            while (race == null) {
+                try {
+                    System.out.println("Entrez la race de " + nom + " : (Nain, Elfe, Humain, Halfelin)");
+                    race = Race.fromString(scanner.nextLine().trim());
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Erreur : " + e.getMessage());
+                }
+            }
+
+            Classe classe = null;
+            while (classe == null) {
+                try {
+                    System.out.println("Entrez la classe de " + nom + " : (Clerc, Guerrier, Magicien, Roublard)");
+                    classe = Classe.fromString(scanner.nextLine().trim());
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Erreur : " + e.getMessage());
+                }
+            }
+
+            partie.creerJoueur(nom, race, classe);
+        }
+
         return partie.getJoueurs();
+    }
+
+    public void afficherStats() {
+        final String RESET = "\033[0m";
+        final String BOLD_RED = "\033[1;31m";
+        final String WHITE = "\033[37m";
+
+        for (int i = 0; i < partie.getJoueurs().size(); i++) {
+            Joueur joueur = partie.getJoueurs().get(i);
+            System.out.println(BOLD_RED + "Joueur " + (i + 1) + " : " + WHITE + joueur.getNom() + " (" + joueur.getRace().getNom() + ", " + joueur.getClasse().getNom() + ")" + RESET);
+            System.out.println(BOLD_RED + "PV : " + WHITE + joueur.getPV() + " / " + joueur.getPVMax() + RESET);
+            System.out.println(BOLD_RED + "Force : " + WHITE + joueur.getForce() + RESET);
+            System.out.println(BOLD_RED + "Dextérité : " + WHITE + joueur.getDexterite() + RESET);
+            System.out.println(BOLD_RED + "Vitesse : " + WHITE + joueur.getVitesse() + RESET);
+            System.out.println(BOLD_RED + "Chance : " + WHITE + joueur.getInitiative() + RESET);
+            System.out.println(BOLD_RED + "Armure : " + WHITE + joueur.getClasseArmure() + RESET);
+            System.out.println(BOLD_RED + "Inventaire : " + WHITE + joueur.getInventaire() + RESET);
+            System.out.println(BOLD_RED + "Équipement : " + WHITE + joueur.getEquipementPorte() + RESET);
+            if (i < partie.getJoueurs().size() - 1) {
+                System.out.println(BOLD_RED + "------------------------------" + RESET);
+            }
+        }
     }
 
     public MaitreDuJeu creerMaitreDuJeu(){
@@ -46,14 +104,18 @@ public class InterfaceConsole {
     }
 
     public String afficherEtatDonjon(){
-
+        return "";
     }
 
-    public Action recupererAction(){
-
+    public String recupererAction(){
+        System.out.println("Entrez l'action à effectuer : ");
+        System.out.println("1. Attaquer");
+        System.out.println("2. Se déplacer");
+        System.out.println("3. S'équiper");
+        System.out.println("4. Commenter");
+        return scanner.nextLine();
     }
 
     public void afficherResultat(){
-
     }
 }

@@ -14,8 +14,8 @@ import java.util.Map;
 public class Joueur extends Personnage {
     private Race race;
     private Classe classe;
-    protected List<Equipement> inventaire;
-    private Map<TypeEquipement, Equipement> equipementPorte;
+    private List<Equipement> inventaire;
+    private Map<String, Equipement> equipementPorte;
     private Position position;
 
     public Joueur(String nom, Race race, Classe classe) {
@@ -27,21 +27,18 @@ public class Joueur extends Personnage {
         this.equipementPorte = new HashMap<>();
 
         this.PV = classe.getPointsDeVieBase();
+        this.PVMax = classe.getPointsDeVieBase();
         this.force = Des.lancer4D4();
         this.dexterite = Des.lancer4D4();
         this.vitesse = Des.lancer4D4();
         this.initiative = Des.lancer4D4();
 
         race.appliquerBonus(this);
-
-        List<Equipement> equipementInitial = classe.initialiserEquipement(this);
-        for (Equipement equipement : equipementInitial) {
-            this.ramasserEquipement(equipement);
-        }
+        classe.initialiserEquipement(this);
     }
 
     public void equiper(Equipement equipement) {
-        TypeEquipement type = equipement.getType();
+        String type = equipement.getType();
         if (equipementPorte.containsKey(type)) {
             Equipement ancien = equipementPorte.get(type);
             ancien.retirerEffet(this);
@@ -55,7 +52,6 @@ public class Joueur extends Personnage {
     public void ramasserEquipement(Equipement equipement) {
         inventaire.add(equipement);
     }
-
 
     public int attaquer(Monstre cible) {
         if(this.getPosition().distanceDe(cible.getPosition()) > this.getPortee()){
@@ -90,65 +86,44 @@ public class Joueur extends Personnage {
     }
 
     public boolean estDistance(){
-        for (Map.Entry<TypeEquipement, Equipement> entry : equipementPorte.entrySet()) {
-            TypeEquipement type = entry.getKey();
+        for (Map.Entry<String, Equipement> entry : equipementPorte.entrySet()) {
+            String type = entry.getKey();
             Equipement equipement = entry.getValue();
 
-            if (type == TypeEquipement.ARME && equipement instanceof Arme) {
-                Arme arme = (Arme) equipement;
-                boolean estDistance = arme.estArmeDistance(); // ou un autre type selon ton modèle
-                return estDistance;
+            if (type.equals("Arme") && equipement instanceof Arme arme) {
+                // ou un autre type selon ton modèle
+                return arme.estArmeDistance();
             }
         }
         return false;
     }
 
-    public List<Equipement> getInventaire() {
-        return new ArrayList<>(inventaire);
+    public List<String> getInventaire() {
+        List<String> noms = new ArrayList<>();
+        for (Equipement e : inventaire) {
+            noms.add(e.getNom() + " (" + e.getStats() + ")");
+        }
+        return noms;
     }
 
-    public Map<TypeEquipement, Equipement> getEquipementPorte() {
+    public Map<String, Equipement> getEquipementPorte() {
         return new HashMap<>(equipementPorte);
-    }
-
-    @Override
-    public int getForce() {
-        return this.force;
     }
 
     public void setForce(Integer force) {
         this.force = force;
     }
 
-    @Override
-    public int getDexterite() {
-        return this.dexterite;
-    }
-
     public void setDexterite(Integer dexterite) {
         this.dexterite = dexterite;
-    }
-
-    @Override
-    public int getVitesse() {
-        return this.vitesse;
     }
 
     public void setVitesse(Integer vitesse) {
         this.vitesse = vitesse;
     }
 
-    @Override
-    public int getInitiative() {
-        return this.initiative;
-    }
-
     public void setInitiative(Integer initiative) {
         this.initiative = initiative;
-    }
-
-    public int getPV() {
-        return this.PV;
     }
 
     public void setPV(Integer pv) {
@@ -156,14 +131,12 @@ public class Joueur extends Personnage {
     }
 
     public int getPortee(){
-        for (Map.Entry<TypeEquipement, Equipement> entry : equipementPorte.entrySet()) {
-            TypeEquipement type = entry.getKey();
+        for (Map.Entry<String, Equipement> entry : equipementPorte.entrySet()) {
+            String type = entry.getKey();
             Equipement equipement = entry.getValue();
 
-            if (type == TypeEquipement.ARME && equipement instanceof Arme) {
-                Arme arme = (Arme) equipement;
-                int portee = arme.getPortee(); // ou un autre type selon ton modèle
-                return portee;
+            if (type.equals("Arme") && equipement instanceof Arme arme) {
+                return arme.getPortee();
             }
         }
         return 0;
@@ -171,18 +144,22 @@ public class Joueur extends Personnage {
 
     @Override
     public int getClasseArmure() {
-        for (Map.Entry<TypeEquipement, Equipement> entry : equipementPorte.entrySet()) {
-            TypeEquipement type = entry.getKey();
+        for (Map.Entry<String, Equipement> entry : equipementPorte.entrySet()) {
+            String type = entry.getKey();
             Equipement equipement = entry.getValue();
 
-            if (type == TypeEquipement.ARMURE && equipement instanceof Armure) {
-                Armure armure = (Armure) equipement;
-                int classeArmure = armure.getClasseArmure(); // ou un autre type selon ton modèle
-                return classeArmure;
-
+            if (type.equals("Armure") && equipement instanceof Armure armure) {
+                return armure.getClasseArmure();
             }
         }
         return 0;
     }
 
+    public Race getRace() {
+        return this.race;
+    }
+
+    public Classe getClasse() {
+        return this.classe;
+    }
 }

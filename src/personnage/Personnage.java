@@ -6,6 +6,7 @@ public abstract class Personnage
 {
     public String nom;
     public int PV;
+    public int PVMax;
     public int force;
     public int dexterite;
     public int vitesse;
@@ -65,5 +66,15 @@ public abstract class Personnage
 
     public int getClasseArmure() {
         return this.classeArmure;
+    }
+
+    public int getPV()
+    {
+        return this.PV;
+    }
+
+    public int getPVMax()
+    {
+        return this.PVMax;
     }
 }

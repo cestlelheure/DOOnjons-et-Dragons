@@ -4,9 +4,10 @@ import personnage.Joueur;
 
 public abstract class Armure implements Equipement
 {
-    private String nom;
-    private int classeArmure;
-    private boolean estArmureLourde;
+    private final String nom;
+    private final int classeArmure;
+    private final boolean estArmureLourde;
+    private final String type = "Armure";
 
     public Armure(String nom, int classeArmure, Boolean estArmureLourde)
     {
@@ -15,15 +16,28 @@ public abstract class Armure implements Equipement
         this.estArmureLourde = estArmureLourde;
     }
 
+    @Override
+    public String getStats()
+    {
+        if(estArmureLourde)
+        {
+            return getClasseArmure() + ", lourde";
+        }
+        else
+        {
+            return getClasseArmure() + ", légère";
+        }
+    }
+
     public int getClasseArmure()
     {
         return classeArmure;
     }
 
     @Override
-    public TypeEquipement getType()
+    public String getType()
     {
-        return TypeEquipement.ARMURE;
+        return type;
     }
 
     public boolean estArmureLourde()

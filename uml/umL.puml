@@ -9,6 +9,7 @@ package personnage {
     abstract class Personnage {
         # nom : String
         # PV : Integer
+        # PVMax : Integer
         # force : Integer
         # dexterite : Integer
         # vitesse : Integer
@@ -27,6 +28,8 @@ package personnage {
         + setPosition(position : Position) : void
         + getNom() : String
         + getClasseArmure() : Integer
+        + getPV() : Integer
+        + getPVMax() : Integer
     }
 
     class Joueur extends Personnage {
@@ -34,6 +37,7 @@ package personnage {
         - classe : Classe
         # inventaire : List<Equipement>
         - equipementPorte : Map<TypeEquipement, Equipement>
+        - sorts : List<Sort>
 
         + <<create>> Joueur(nom : String, race : Race, classe : Classe)
         + equiper(equipement : Equipement) : void
@@ -54,6 +58,10 @@ package personnage {
         + setPV(pv : Integer) : void
         + getPortee() : Integer
         + getClasseArmure() : Integer
+        + getSorts() : List<Sort>
+        + ajouterSort(sort : Sort) : void
+        + lancerSort(sort : Sort, cibles : List<Personnage>) : String
+        + regagnerPV(points : Integer) : void
     }
 
     class Monstre extends Personnage {
@@ -107,6 +115,7 @@ package personnage {
             + initialiserEquipement(joueur : Joueur) : List<Equipement>
             + getPointsDeVieBase() : Integer
             + getNom() : String
+            + initialiserSorts(joueur : Joueur) : void
         }
 
         class Clerc implements Classe {
@@ -114,6 +123,7 @@ package personnage {
             + initialiserEquipement(joueur : Joueur) : List<Equipement>
             + getPointsDeVieBase() : Integer
             + getNom() : String
+            + initialiserSorts(joueur : Joueur) : void
         }
 
         class Guerrier implements Classe {
@@ -121,6 +131,7 @@ package personnage {
             + initialiserEquipement(joueur : Joueur) : List<Equipement>
             + getPointsDeVieBase() : Integer
             + getNom() : String
+            + initialiserSorts(joueur : Joueur) : void
         }
 
         class Magicien implements Classe {
@@ -128,6 +139,7 @@ package personnage {
             + initialiserEquipement(joueur : Joueur) : List<Equipement>
             + getPointsDeVieBase() : Integer
             + getNom() : String
+            + initialiserSorts(joueur : Joueur) : void
         }
 
         class Roublard implements Classe {
@@ -135,15 +147,49 @@ package personnage {
             + initialiserEquipement(joueur : Joueur) : List<Equipement>
             + getPointsDeVieBase() : Integer
             + getNom() : String
+            + initialiserSorts(joueur : Joueur) : void
         }
     }
 }
 
-package equipement {
-    enum TypeEquipement {
-        ARME
-        ARMURE
+package sort {
+    interface Sort {
+        + getNom() : String
+        + getDescription() : String
+        + lancer(lanceur : Joueur, cibles : List<Personnage>) : String
+        + estCibleValide(cible : Personnage) : Boolean
+        + getNombreCiblesRequises() : Integer
     }
+
+    class Guerison implements Sort {
+        + <<create>> Guerison()
+        + getNom() : String
+        + getDescription() : String
+        + lancer(lanceur : Joueur, cibles : List<Personnage>) : String
+        + estCibleValide(cible : Personnage) : Boolean
+        + getNombreCiblesRequises() : Integer
+    }
+
+    class BoogieWoogie implements Sort {
+        + <<create>> BoogieWoogie()
+        + getNom() : String
+        + getDescription() : String
+        + lancer(lanceur : Joueur, cibles : List<Personnage>) : String
+        + estCibleValide(cible : Personnage) : Boolean
+        + getNombreCiblesRequises() : Integer
+    }
+
+    class ArmeMagique implements Sort {
+        + <<create>> ArmeMagique()
+        + getNom() : String
+        + getDescription() : String
+        + lancer(lanceur : Joueur, cibles : List<Personnage>) : String
+        + estCibleValide(cible : Personnage) : Boolean
+        + getNombreCiblesRequises() : Integer
+    }
+}
+
+package equipement {
 
     interface Equipement <<interface>>{
         + getNom() : String
@@ -172,6 +218,8 @@ package equipement {
         # portee : Integer
         # estArmeDeGuerre : Boolean
         # estArmeDistance : Boolean
+        # bonusAttaque : Integer
+        # bonusDegats : Integer
 
         + <<create>> Arme(nom : String, degats : Integer, portee : Integer)
         + getDegats() : Integer
@@ -182,6 +230,11 @@ package equipement {
         + appliquerEffet(joueur : Joueur) : void
         + retirerEffet(joueur : Joueur) : void
         + getNom() : String
+        + getBonusAttaque() : Integer
+        + setBonusAttaque(bonus : Integer) : void
+        + getBonusDegats() : Integer
+        + setBonusDegats(bonus : Integer) : void
+        + ameliorer() : void
     }
 
     class ArmureEcailles extends Armure {
@@ -213,7 +266,7 @@ package equipement {
     }
 
     class EpeeADeuxMains extends Arme {
-            + <<create>> EpeeLongue()
+            + <<create>> EpeeADeuxMains()
         }
 
     class Rapiere extends Arme {
@@ -271,6 +324,7 @@ package jeu {
         + {static} lancerD20() : Integer
         + {static} lancer4D4() : Integer
         + {static} lancer1D20() : Integer
+        + {static} lancer1D10() : Integer
     }
 
     class Donjon {
@@ -298,6 +352,7 @@ package jeu {
         + ajouterObstacle(position : Position) : void
         + getPersonnageCourant() : Personnage
         + getCarte() : Carte
+        + echangerPositions(personnage1 : Personnage, personnage2 : Personnage) : void
     }
 
     enum Action {
@@ -306,6 +361,7 @@ package jeu {
         EQUIPER
         RAMASSER
         COMMENTER
+        LANCER_SORT
     }
 
     class Partie {
@@ -352,11 +408,14 @@ package ihm {
         + afficherEtatDonjon(donjon : Donjon) : void
         + recupererAction() : Action
         + afficherResultat(partie : Partie) : void
+        + selectionnerSort(joueur : Joueur) : Sort
+        + selectionnerCibles(sort : Sort, donjon : Donjon) : List<Personnage>
     }
 }
 
 Joueur o-> "*\n-inventaire" Equipement : > possède
 Joueur o-> "*\n-equipementPorte" Equipement : > porte
+Joueur o-> "*\n-sorts" Sort : > connaît
 Joueur *--> "1\n-race" Race
 Joueur *--> "1\n-classe" Classe
 
@@ -376,5 +435,8 @@ MaitreDuJeu ..> Monstre : > crée
 MaitreDuJeu ..> Donjon : > crée
 
 InterfaceConsole o--> "1\n-partie" Partie
+
+Sort ..> Personnage : > affecte
+ArmeMagique ..> Arme : > améliore
 
 @enduml

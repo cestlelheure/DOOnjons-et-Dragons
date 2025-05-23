@@ -21,4 +21,6 @@ public interface Race {
             default -> throw new IllegalArgumentException("Classe inconnue : " + nom);
         };
     }
+
+
 }

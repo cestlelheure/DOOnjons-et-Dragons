@@ -5,7 +5,8 @@ import personnage.Joueur;
 public interface Equipement
 {
     String getNom();
-    TypeEquipement getType();
+    String getType();
     void appliquerEffet(Joueur joueur);
     void retirerEffet(Joueur joueur);
+    String getStats();
 }

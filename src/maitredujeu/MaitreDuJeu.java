@@ -3,11 +3,12 @@ package maitredujeu;
 import jeu.Donjon;
 import personnage.Joueur;
 import personnage.Monstre;
+import personnage.Personnage;
 
 import java.util.List;
 
 public class MaitreDuJeu {
-    private String nom;
+    private final String nom;
 
     public MaitreDuJeu(String nom)
     {
@@ -26,7 +27,7 @@ public class MaitreDuJeu {
         return new Monstre(espece, numero, PV, force, dexterite, vitesse, initiative, portee, degats, classeArmure);
     }
 
-    public void positionnerPersonnages(Donjon donjon, List<Joueur> joueurs)
+    public void positionnerPersonnages(Donjon donjon, List<Personnage> personnage)
     {
         // A COMPLETER
     }
@@ -35,6 +36,17 @@ public class MaitreDuJeu {
     {
         // A COMPLETER
     }
+
+    public void ajouterObstacle(Donjon donjon)
+    {
+        // A COMPLETER
+    }
+
+    public void infligerDegats(Personnage personnage)
+    {
+        // A COMPLETER
+    }
+
 
     public String presenterContexte(Donjon donjon)
     {

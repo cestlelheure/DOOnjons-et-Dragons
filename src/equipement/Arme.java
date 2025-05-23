@@ -9,6 +9,7 @@ public abstract class Arme implements Equipement
     protected int portee;
     protected Boolean estArmeDeGuerre;
     protected Boolean estArmeDistance;
+    protected String type = "Arme";
 
     public Arme(String nom, int degats, int portee)
     {
@@ -30,9 +31,9 @@ public abstract class Arme implements Equipement
     }
 
     @Override
-    public TypeEquipement getType()
+    public String getType()
     {
-        return TypeEquipement.ARME;
+        return type;
     }
 
     public boolean estArmeDeGuerre()
@@ -68,5 +69,11 @@ public abstract class Arme implements Equipement
     @Override
     public String getNom() {
         return nom;
+    }
+
+    @Override
+    public String getStats()
+    {
+        return getDegats() + ", " + getPortee();
     }
 }
