@@ -26,4 +26,8 @@ public class Roublard implements Classe{
     public String getNom(){
         return "roublard";
     }
+
+    @Override
+    public void initialiserSorts(Joueur joueur) {
+    }
 }

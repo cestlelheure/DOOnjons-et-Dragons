@@ -3,6 +3,7 @@ package sort;
 import jeu.Donjon;
 import personnage.Joueur;
 import personnage.Personnage;
+import personnage.classe.Classe;
 
 import  java.util.List;
 

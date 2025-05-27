@@ -3,6 +3,7 @@ package personnage.classe;
 import equipement.Equipement;
 import equipement.*;
 import personnage.Joueur;
+import sort.Guerison;
 
 import java.util.List;
 
@@ -28,5 +29,10 @@ public class Clerc implements Classe{
     @Override
     public String getNom(){
         return "clerc";
+    }
+
+    @Override
+    public void initialiserSorts(Joueur joueur) {
+        joueur.getSorts().add(new Guerison());
     }
 }

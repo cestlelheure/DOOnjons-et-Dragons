@@ -156,6 +156,14 @@ public class Joueur extends Personnage {
         return 0;
     }
 
+    public List<Sort> getSorts() {
+        if (m_sortsConnus == null) {
+            m_sortsConnus = new ArrayList<>();
+            classe.initialiserSorts(this);
+        }
+        return m_sortsConnus;
+    }
+
     public Race getRace() {
         return this.race;
     }

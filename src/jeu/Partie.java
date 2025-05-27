@@ -6,12 +6,13 @@ import personnage.Personnage;
 import personnage.classe.Classe;
 import personnage.race.Race;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Partie
 {
     private List<Joueur> joueurs;
-    private List<Personnage> personnages;
+    private List<Personnage> personnages = new ArrayList<>();
     private MaitreDuJeu maitreDuJeu;
     private List<Donjon> donjons;
     private int donjonCourant;
@@ -22,12 +23,17 @@ public class Partie
     {
         this.joueurs = joueurs;
         this.maitreDuJeu = maitreDuJeu;
+        this.donjons = new ArrayList<>();
+        this.donjonCourant = 0;
+        this.estTerminee = false;
+        this.victoire = false;
     }
 
     public Joueur creerJoueur(String nom, Race race, Classe classe)
     {
         Joueur joueur = new Joueur(nom, race, classe);
         joueurs.add(joueur);
+        personnages.add(joueur);
         return joueur;
     }
 
@@ -64,4 +70,7 @@ public class Partie
         return personnages;
     }
 
+    public List<Donjon> getDonjons() {
+        return donjons;
+    }
 }

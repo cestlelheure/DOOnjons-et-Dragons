@@ -8,6 +8,7 @@ import personnage.Joueur;
 import personnage.classe.Classe;
 import personnage.race.Race;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.List;
 
@@ -22,9 +23,12 @@ public class InterfaceConsole {
 
     public void demarrer(){
         MaitreDuJeu maitreDuJeu = creerMaitreDuJeu();
-        List<Joueur> joueurs = creerJoueur();
-        partie = new Partie(joueurs, maitreDuJeu);
-        this.afficherStats();
+        partie = new Partie(new ArrayList<>(), maitreDuJeu);
+
+        maitreDuJeu.setPartie(partie);
+        creerJoueur();
+
+        afficherStats();
         maitreDuJeu.MenuMJ();
         for(int i = 0; i < partie.getJoueurs().size(); i++){
             Joueur joueur = partie.getJoueurs().get(i);
@@ -79,6 +83,7 @@ public class InterfaceConsole {
             }
 
             partie.creerJoueur(nom, race, classe);
+            System.out.println(partie.getPersonnages().size());
         }
 
         return partie.getJoueurs();
@@ -89,7 +94,7 @@ public class InterfaceConsole {
         final String BOLD_RED = "\033[1;31m";
         final String WHITE = "\033[37m";
 
-        for (int i = 0; i < partie.getJoueurs().size(); i++) {
+        for (int i = 0; i < partie.getPersonnages().size(); i++) {
             Joueur joueur = partie.getJoueurs().get(i);
             System.out.println(BOLD_RED + "Joueur " + (i + 1) + " : " + WHITE + joueur.getNom() + " (" + joueur.getRace().getNom() + ", " + joueur.getClasse().getNom() + ")" + RESET);
             System.out.println(BOLD_RED + "PV : " + WHITE + joueur.getPV() + " / " + joueur.getPVMax() + RESET);

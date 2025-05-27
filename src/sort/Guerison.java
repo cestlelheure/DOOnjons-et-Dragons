@@ -3,6 +3,8 @@ package sort;
 import personnage.Joueur;
 import personnage.Personnage;
 import jeu.Des;
+import personnage.classe.Classe;
+import personnage.classe.Magicien;
 
 import java.util.List;
 

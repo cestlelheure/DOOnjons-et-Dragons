@@ -1,19 +1,17 @@
 package personnage;
 
-import equipement.Arme;
-import equipement.Equipement;
 import jeu.Des;
 
 public class Monstre extends Personnage{
-    private final String espece;
-    private final int numero;
+    private final String m_espece;
+    private final int m_numero;
     private int portee;
     private int degats;
 
-    public Monstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int degats, int classeArmure) {
+    public Monstre(String m_espece, int m_numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int degats, int classeArmure) {
         super();
-        this.espece = espece;
-        this.numero = numero;
+        this.m_espece = m_espece;
+        this.m_numero = m_numero;
         this.portee = portee;
         this.degats = degats;
         this.classeArmure = classeArmure;
@@ -58,12 +56,12 @@ public class Monstre extends Personnage{
         return this.portee;
     }
 
-    public String getEspece(){
-        return this.espece;
+    public String getM_espece(){
+        return this.m_espece;
     }
 
     public int getNumero(){
-        return this.numero;
+        return this.m_numero;
     }
 
     public boolean estMelee() {

@@ -2,6 +2,9 @@ package personnage.classe;
 
 import equipement.*;
 import personnage.Joueur;
+import sort.ArmeMagique;
+import sort.BoogieWoogie;
+import sort.Guerison;
 
 import java.util.List;
 
@@ -25,5 +28,12 @@ public class Magicien implements Classe{
     @Override
     public String getNom(){
         return "magicien";
+    }
+
+    @Override
+    public void initialiserSorts(Joueur joueur) {
+        joueur.getSorts().add(new BoogieWoogie());
+        joueur.getSorts().add(new Guerison());
+        joueur.getSorts().add(new ArmeMagique());
     }
 }

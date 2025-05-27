@@ -2,6 +2,7 @@ package personnage.classe;
 
 import equipement.*;
 import personnage.Joueur;
+import sort.Guerison;
 
 import java.util.List;
 
@@ -27,5 +28,9 @@ public class Guerrier implements Classe{
     @Override
     public String getNom(){
         return "guerrier";
+    }
+
+    @Override
+    public void initialiserSorts(Joueur joueur) {
     }
 }

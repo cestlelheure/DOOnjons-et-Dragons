@@ -144,7 +144,7 @@ public class Carte
                         sb.append(nom);
                     } else if (p instanceof Monstre) {
                         Monstre m = (Monstre) p;
-                        char espece = m.getEspece().charAt(0);
+                        char espece = m.getM_espece().charAt(0);
                         char orientation = m.estMelee() ? '(' : '^';
                         sb.append(espece).append(orientation).append(" ");
                     }

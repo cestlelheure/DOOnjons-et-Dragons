@@ -19,4 +19,6 @@ public interface Classe {
             default -> throw new IllegalArgumentException("Classe inconnue : " + nom);
         };
     }
+    void initialiserSorts(Joueur joueur) ;
+
 }

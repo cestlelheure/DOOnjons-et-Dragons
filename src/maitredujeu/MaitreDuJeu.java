@@ -23,10 +23,10 @@ public class MaitreDuJeu {
         this.scanner = new Scanner(System.in);
     }
 
-    public Donjon creerDonjon()
+    public Donjon creerDonjon(String description)
     {
-        // A COMPLETER
-        return new Donjon("");
+        m_partie.getDonjons().add(new Donjon(description));
+        return new Donjon(description);
     }
 
     public Monstre creerMonstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int degats, int classeArmure)
@@ -188,10 +188,8 @@ public class MaitreDuJeu {
     public void MenuMJ(){
         boolean continuer = true;
         while(continuer) {
-            System.out.println("Menu Maitre du Jeu :");
-            if(m_partie.getDonjonCourant() != null) {
-                System.out.println("1. Créer un donjon");
-            }
+            System.out.println("Menu du maitre du jeu :");
+            System.out.println("1. Créer un donjon");
             System.out.println("2. Créer un monstre");
             System.out.println("3. Positionner les personnages");
             System.out.println("4. Positionner les équipements");
@@ -202,15 +200,18 @@ public class MaitreDuJeu {
             String choix = scanner.nextLine();
             switch (choix) {
                 case "1":
-                    if(m_partie.getDonjonCourant() != null) {
+                    /*if(m_partie.getDonjonCourant() != null) {
                         System.out.println("Un donjon existe déjà. Voulez-vous le supprimer ? (O/N)");
                         String reponse = scanner.nextLine();
                         if (reponse.equalsIgnoreCase("O")) {
                             creerDonjon();
                         }
                     } else {
-                        creerDonjon();
-                    }
+                        */
+                    System.out.println("Entrez la description du donjon :");
+                    String description = scanner.nextLine();
+                    creerDonjon(description);
+
                     break;
                 case "2":
                     System.out.println("Entrez le nom du monstre :");
@@ -274,5 +275,9 @@ public class MaitreDuJeu {
     public String getNom()
     {
         return m_nom;
+    }
+
+    public void setPartie(Partie partie) {
+        this.m_partie = partie;
     }
 }

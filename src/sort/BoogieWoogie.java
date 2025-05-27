@@ -3,6 +3,7 @@ package sort;
 import jeu.Position;
 import personnage.Joueur;
 import personnage.Personnage;
+import personnage.classe.Classe;
 
 import java.util.List;
 
@@ -44,4 +45,5 @@ public class BoogieWoogie implements Sort{
     public int getNombreCiblesRequises() {
         return 2;
     }
+
 }
