@@ -40,7 +40,14 @@ public class Partie
 
     public void passerAuDonjonSuivant()
     {
-        // A COMPLETER
+        if (donjonCourant < donjons.size() - 1) {
+            donjonCourant++;
+            Donjon prochainDonjon = donjons.get(donjonCourant);
+            prochainDonjon.preparerDonjon();
+        } else {
+            estTerminee = true;
+            System.out.println("Tous les donjons ont été complétés !");
+        }
     }
 
     public boolean estTerminee()

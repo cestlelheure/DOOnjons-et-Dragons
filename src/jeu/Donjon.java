@@ -5,6 +5,9 @@ import personnage.Joueur;
 import personnage.Monstre;
 import personnage.Personnage;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 
@@ -18,86 +21,120 @@ public class Donjon {
     private boolean victoire;
     private String description;
 
-    public Donjon(String description)
-    {
+    public Donjon(String description) {
         this.description = description;
+        this.carte = new Carte(10, 10); // Taille par défaut
+        this.positions = new ArrayList<>();
+        this.ordreJeu = new ArrayList<>();
+        this.equipement = new HashMap<>();
+        this.personnageCourant = 0;
+        this.estTermine = false;
+        this.victoire = false;
     }
 
-    public void preparerDonjon()
-    {
-        // A COMPLETER
+    public void preparerDonjon() {
+        // Initialisation des positions et des personnages
+        for (Personnage personnage : ordreJeu) {
+            Position position = new Position((int) (Math.random() * carte.getLargeur()), (int) (Math.random() * carte.getHauteur()));
+            while (!carte.estAccessible(position)) {
+                position = new Position((int) (Math.random() * carte.getLargeur()), (int) (Math.random() * carte.getHauteur()));
+            }
+            personnage.setPosition(position);
+            positions.add(position);
+            carte.placerPersonnage(position, personnage);
+        }
     }
 
-    public void demarrerCombat()
-    {
-        // A COMPLETER
+    public void demarrerCombat() {
+        determinerOrdreInitiative();
+        personnageCourant = 0;
     }
 
-    public void determinerOrdreInitiative()
-    {
-        // A COMPLETER
+    public void determinerOrdreInitiative() {
+        ordreJeu.sort(Comparator.comparingInt(Personnage::getInitiative).reversed());
     }
 
-    public Personnage tourSuivant()
-    {
-        // A COMPLETER
-        return null;
-    }
-
-    public String executerAction(Action action)
-    {
-        // A COMPLETER
-        return "";
-    }
-
-    public boolean estTermine()
-    {
-        return estTermine;
-    }
-
-    public boolean estVictoire()
-    {
-        return victoire;
-    }
-
-    public String getDescription()
-    {
-        return description;
-    }
-
-    public void ajouterMonstre(Monstre monstre, Position position)
-    {
-        // A COMPLETER
-    }
-
-    public void ajouterJoueur(Joueur joueur, Position position)
-    {
-        // A COMPLETER
-    }
-
-    public void ajouterEquipement(Equipement equipement, Position position)
-    {
-        // A COMPLETER
-    }
-
-    public void ajouterObstacle(Position position)
-    {
-        // A COMPLETER
-    }
-
-    public Personnage getPersonnageCourant()
-    {
+    public Personnage tourSuivant() {
+        if (ordreJeu.isEmpty()) {
+            return null;
+        }
+        personnageCourant = (personnageCourant + 1) % ordreJeu.size();
         return ordreJeu.get(personnageCourant);
     }
 
+    public String executerAction(Action action) {
+        Personnage personnage = getPersonnageCourant();
+        if (personnage == null) {
+            return "Aucun personnage à jouer.";
+        }
 
-    public Carte getCarte()
-    {
+        switch (action) {
+            case ATTAQUER:
+                return personnage.getNom() + " attaque !";
+            case DEPLACER:
+                return personnage.getNom() + " se déplace.";
+            case EQUIPER:
+                return personnage.getNom() + " équipe un objet.";
+            case RAMASSER:
+                return personnage.getNom() + " ramasse un objet.";
+            case COMMENTER:
+                return personnage.getNom() + " commente l'action.";
+            default:
+                return "Action inconnue.";
+        }
+    }
+
+    public boolean estTermine() {
+        return estTermine;
+    }
+
+    public boolean estVictoire() {
+        return victoire;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void ajouterMonstre(Monstre monstre, Position position) {
+        if (carte.estAccessible(position)) {
+            carte.placerPersonnage(position, monstre);
+            ordreJeu.add(monstre);
+        }
+    }
+
+    public void ajouterJoueur(Joueur joueur, Position position) {
+        if (carte.estAccessible(position)) {
+            carte.placerPersonnage(position, joueur);
+            ordreJeu.add(joueur);
+        }
+    }
+
+    public void ajouterEquipement(Equipement equipement, Position position) {
+        if (carte.estAccessible(position)) {
+            carte.ajouterEquipement(position, equipement);
+            this.equipement.put(position, equipement);
+        }
+    }
+
+    public void ajouterObstacle(Position position) {
+        if (carte.estAccessible(position)) {
+            carte.ajouterObstacle(position);
+        }
+    }
+
+    public Personnage getPersonnageCourant() {
+        if (ordreJeu.isEmpty()) {
+            return null;
+        }
+        return ordreJeu.get(personnageCourant);
+    }
+
+    public Carte getCarte() {
         return carte;
     }
 
-    public List<Position> getPositions()
-    {
+    public List<Position> getPositions() {
         return positions;
     }
 }
