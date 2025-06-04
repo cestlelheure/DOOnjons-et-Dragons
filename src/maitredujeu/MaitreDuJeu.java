@@ -10,6 +10,7 @@ import personnage.Personnage;
 import jeu.Partie;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 public class MaitreDuJeu {
@@ -181,8 +182,35 @@ public class MaitreDuJeu {
 
     public String presenterContexte(Donjon donjon)
     {
-        // A COMPLETER
-        return "";
+        if (donjon == null || donjon.getCarte() == null) {
+            return "Le donjon ou la carte est introuvable.";
+        }
+
+        StringBuilder contexte = new StringBuilder();
+        contexte.append("Description du donjon : ").append(donjon.getDescription()).append("\n");
+
+        contexte.append("Dimensions de la carte : ").append(donjon.getCarte().getLargeur())
+                .append(" x ").append(donjon.getCarte().getHauteur()).append("\n");
+
+        contexte.append("Obstacles présents : ").append(donjon.getCarte().getObstacle().size()).append("\n");
+        contexte.append("Équipements disponibles : ").append(donjon.getCarte().getEquipement().size()).append("\n");
+
+
+        contexte.append("Personnages dans le donjon :\n");
+        Map<Position, Personnage> personnages = donjon.getCarte().getPersonnage();
+        if (personnages != null && !personnages.isEmpty())
+        {
+            for (Personnage personnage : personnages.values())
+            {
+                contexte.append("- ").append(personnage.getNom())
+                        .append(" (Position : ").append(personnage.getPosition().getX())
+                        .append(", ").append(personnage.getPosition().getY()).append(")\n");
+            }
+        } else {
+            contexte.append("Aucun personnage présent.\n");
+        }
+
+        return contexte.toString();
     }
 
     public void MenuMJ(){
@@ -265,7 +293,6 @@ public class MaitreDuJeu {
                     break;
                 case "7":
                     continuer = false;
-                    System.exit(0);
                 default:
                     System.out.println("Choix invalide.");
             }

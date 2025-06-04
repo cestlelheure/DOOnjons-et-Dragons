@@ -10,7 +10,6 @@ import personnage.race.Race;
 
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.List;
 
 public class InterfaceConsole {
     private final Scanner scanner;
@@ -40,7 +39,7 @@ public class InterfaceConsole {
         this.recupererAction();
     }
 
-    public List<Joueur> creerJoueur() {
+    public void creerJoueur() {
         System.out.println("Entrez le nombre de joueurs (3 à 5) : ");
         int nombreJoueurs = 0;
         while (nombreJoueurs < 3 || nombreJoueurs > 5) {
@@ -86,7 +85,6 @@ public class InterfaceConsole {
             System.out.println(partie.getPersonnages().size());
         }
 
-        return partie.getJoueurs();
     }
 
     public void afficherStats() {

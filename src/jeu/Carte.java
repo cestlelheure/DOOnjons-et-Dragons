@@ -57,19 +57,19 @@ public class Carte
         return !obstacle.contains(position) && !personnages.containsKey(position);
     }
 
-    public Equipement getEquipement(Position position)
+    public Map<Position, Equipement> getEquipement()
     {
-        return equipement.get(position);
+        return equipement;
     }
 
-    public Equipement retirerEquipement(Position position)
+    public Set<Position> getObstacle()
     {
-        return equipement.remove(position);
+        return obstacle;
     }
 
-    public Personnage getPersonnage(Position position)
+    public Map<Position, Personnage> getPersonnage()
     {
-        return personnages.get(position);
+        return personnages;
     }
 
     public int getLargeur()
