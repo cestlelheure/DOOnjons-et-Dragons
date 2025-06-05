@@ -22,7 +22,7 @@ public class Donjon {
 
     public Donjon(String description) {
         this.description = description;
-        this.carte = new Carte(10, 10); // Taille par défaut
+        this.carte = new Carte(10, 10);
         this.positions = new ArrayList<>();
         this.ordreJeu = new ArrayList<>();
         this.equipement = new HashMap<>();
@@ -135,5 +135,9 @@ public class Donjon {
 
     public List<Position> getPositions() {
         return positions;
+    }
+
+    public List<Personnage> getOrdreJeu() {
+        return ordreJeu;
     }
 }

@@ -2,9 +2,11 @@ package ihm;
 
 import jeu.Action;
 import jeu.Des;
+import jeu.Donjon;
 import jeu.Partie;
 import maitredujeu.MaitreDuJeu;
 import personnage.Joueur;
+import personnage.Personnage;
 import personnage.classe.Classe;
 import personnage.race.Race;
 
@@ -116,8 +118,39 @@ public class InterfaceConsole {
         return new MaitreDuJeu(nom);
     }
 
-    public String afficherEtatDonjon(){
-        return "";
+    public void afficherEtatDonjon()
+    {
+        Donjon donjon = partie.getDonjonCourant();
+        if (donjon == null) {
+            System.out.println("Aucun donjon en cours.");
+            return;
+        }
+
+        System.out.println("********************************************************************************");
+        System.out.println("Donjon " + (partie.getDonjons().indexOf(donjon) + 1) + ":");
+        System.out.println("Description : " + donjon.getDescription());
+        System.out.println("********************************************************************************");
+
+        System.out.println("Tour " + (donjon.getPositions().size() + 1) + ":");
+        for (Personnage personnage : donjon.getOrdreJeu()) {
+            System.out.print("   ");
+            System.out.print(personnage.getNom().substring(0, Math.min(3, personnage.getNom().length())));
+            System.out.print("   ");
+            System.out.println("(" + personnage.getPV() + "/" + personnage.getPVMax() + ")");
+        }
+
+        System.out.println("-> Carte du donjon :");
+        System.out.println(donjon.getCarte().afficher());
+
+        for (Joueur joueur : partie.getJoueurs()) {
+            System.out.println(joueur.getNom());
+            System.out.println("  Vie : " + joueur.getPV() + "/" + joueur.getPVMax());
+            System.out.println("  Equipement : " + (joueur.getEquipementPorte() != null ? joueur.getEquipementPorte() : "aucune"));
+            System.out.println("  Inventaire : " + joueur.getInventaire());
+            System.out.println("  Force : " + joueur.getForce());
+            System.out.println("  Dextérité : " + joueur.getDexterite());
+            System.out.println("  Vitesse : " + joueur.getVitesse());
+        }
     }
 
 public Action recupererAction() {
