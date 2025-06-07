@@ -1,10 +1,6 @@
 package personnage.race;
 
 import personnage.Joueur;
-import personnage.classe.Clerc;
-import personnage.classe.Guerrier;
-import personnage.classe.Magicien;
-import personnage.classe.Roublard;
 
 public interface Race {
 

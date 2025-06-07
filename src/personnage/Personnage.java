@@ -4,15 +4,15 @@ import jeu.Position;
 
 public abstract class Personnage
 {
-    public String nom;
-    public int PV;
-    public int PVMax;
-    public int force;
-    public int dexterite;
-    public int vitesse;
-    public int initiative;
-    public Position position;
-    public int classeArmure;
+    private String nom;
+    private int PV;
+    private int PVMax;
+    private int force;
+    private int dexterite;
+    private int vitesse;
+    private int initiative;
+    private Position position;
+    private int classeArmure;
 
     public void recevoirDegats(int degats)
     {
@@ -77,4 +77,37 @@ public abstract class Personnage
     {
         return this.PVMax;
     }
+
+    public void setClasseArmure(int classeArmure) {
+        this.classeArmure += classeArmure;
+    }
+
+    public void setDexterite(int dexterite) {
+        this.dexterite += dexterite;
+    }
+
+    public void setPV(int PV){
+        this.PV += PV;
+    }
+
+    public void setNom(String nom){
+        this.nom = nom;
+    }
+
+    public void setPVMax(int PVMax) {
+        this.PVMax += PVMax;
+    }
+
+    public void setForce(int force) {
+        this.force += force;
+    }
+
+    public void setInitiative(int initiative) {
+        this.initiative += initiative;
+    }
+
+    public void setVitesse(int vitesse) {
+        this.vitesse += vitesse;
+    }
 }
+

@@ -14,13 +14,14 @@ public class Monstre extends Personnage{
         this.m_numero = m_numero;
         this.portee = portee;
         this.degats = degats;
-        this.classeArmure = classeArmure;
+        this.setClasseArmure(classeArmure);
 
-        this.PV = PV;
-        this.force = force;
-        this.dexterite = dexterite;
-        this.vitesse = vitesse;
-        this.initiative = initiative;
+        this.setPV(PV);
+        this.setPVMax(PV);
+        this.setForce(force);
+        this.setDexterite(dexterite);
+        this.setVitesse(vitesse);
+        this.setInitiative(initiative);
         ;
     }
 
@@ -30,10 +31,10 @@ public class Monstre extends Personnage{
         }
         int degats = Des.lancer1D20();
         if(estMelee()){
-            degats += Des.lancer(1, this.force);
+            degats += Des.lancer(1, this.getForce());
         }
         else{
-            degats += Des.lancer(1, this.dexterite);
+            degats += Des.lancer(1, this.getDexterite());
         }
         if(degats > cible.getClasseArmure()){
             degats -= cible.getClasseArmure();
@@ -49,7 +50,7 @@ public class Monstre extends Personnage{
 
     @Override
     public int getClasseArmure() {
-        return this.classeArmure;
+        return this.getClasseArmure();
     }
 
     public int getPortee(){

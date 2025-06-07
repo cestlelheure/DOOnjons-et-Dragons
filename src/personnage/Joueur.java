@@ -17,23 +17,22 @@ public class Joueur extends Personnage {
     private final Classe classe;
     private List<Equipement> inventaire;
     private Map<String, Equipement> equipementPorte;
-    private Position position;
     private List<Sort> m_sortsConnus;
 
     public Joueur(String nom, Race race, Classe classe) {
         super();
-        this.nom = nom;
+        this.setNom(nom);
         this.race = race;
         this.classe = classe;
         this.inventaire = new ArrayList<>();
         this.equipementPorte = new HashMap<>();
 
-        this.PV = classe.getPointsDeVieBase();
-        this.PVMax = classe.getPointsDeVieBase();
-        this.force = Des.lancer4D4() + 3;
-        this.dexterite = Des.lancer4D4() + 3;
-        this.vitesse = Des.lancer4D4() + 3;
-        this.initiative = Des.lancer4D4() + 3;
+        this.setPV(classe.getPointsDeVieBase());
+        this.setPVMax(classe.getPointsDeVieBase());
+        this.setForce(Des.lancer4D4() + 3);
+        this.setDexterite(Des.lancer4D4() + 3);
+        this.setVitesse(Des.lancer4D4() + 3);
+        this.setInitiative(Des.lancer4D4() + 3);
         race.appliquerBonus(this);
         classe.initialiserEquipement(this);
     }
@@ -60,10 +59,10 @@ public class Joueur extends Personnage {
         }
         int degats = Des.lancer1D20();
         if(estDistance()){
-            degats += Des.lancer(1, this.force);
+            degats += Des.lancer(1, this.getForce());
         }
         else{
-            degats += Des.lancer(1, this.dexterite);
+            degats += Des.lancer(1, this.getDexterite());
         }
 
         if(degats > cible.getClasseArmure()){
@@ -79,11 +78,11 @@ public class Joueur extends Personnage {
     }
 
     private int getModificateurForce() {
-        return (this.force - 10) / 2;
+        return (this.getForce() - 10) / 2;
     }
 
     private int getModificateurDexterite() {
-        return (this.dexterite - 10) / 2;
+        return (this.getDexterite() - 10) / 2;
     }
 
     public boolean estDistance(){
@@ -111,25 +110,6 @@ public class Joueur extends Personnage {
         return new HashMap<>(equipementPorte);
     }
 
-    public void setForce(Integer force) {
-        this.force = force;
-    }
-
-    public void setDexterite(Integer dexterite) {
-        this.dexterite = dexterite;
-    }
-
-    public void setVitesse(Integer vitesse) {
-        this.vitesse = vitesse;
-    }
-
-    public void setInitiative(Integer initiative) {
-        this.initiative = initiative;
-    }
-
-    public void setPV(Integer pv) {
-        this.PV = pv;
-    }
 
     public int getPortee(){
         for (Map.Entry<String, Equipement> entry : equipementPorte.entrySet()) {

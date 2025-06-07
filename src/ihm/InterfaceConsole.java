@@ -38,6 +38,7 @@ public class InterfaceConsole {
             System.out.println("L'initiative de " + partie.getJoueurs().get(i).getNom() + " est maintenant de : " + joueur.getInitiative());
         }
         System.out.println("L'initiative est déterminée, voici l'ordre des joueurs : ");
+        partie.getDonjonCourant().getOrdreJeu();
         this.recupererAction();
     }
 
@@ -104,7 +105,6 @@ public class InterfaceConsole {
             System.out.println(BOLD_RED + "Chance : " + WHITE + joueur.getInitiative() + RESET);
             System.out.println(BOLD_RED + "Armure : " + WHITE + joueur.getClasseArmure() + RESET);
             System.out.println(BOLD_RED + "Inventaire : " + WHITE + joueur.getInventaire() + RESET);
-            System.out.println(BOLD_RED + "Équipement : " + WHITE + joueur.getEquipementPorte() + RESET);
             System.out.println(BOLD_RED + "Initiative : " + WHITE + joueur.getInitiative() + RESET);
             if (i < partie.getJoueurs().size() - 1) {
                 System.out.println(BOLD_RED + "------------------------------" + RESET);

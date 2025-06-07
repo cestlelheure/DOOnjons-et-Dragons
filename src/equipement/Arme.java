@@ -51,8 +51,8 @@ public abstract class Arme implements Equipement
     {
         if (estArmeDeGuerre())
         {
-            joueur.vitesse -= 2;
-            joueur.force += 4;
+            joueur.setVitesse(-2);
+            joueur.setForce(4);
         }
     }
 
@@ -61,8 +61,8 @@ public abstract class Arme implements Equipement
     {
         if (estArmeDeGuerre())
         {
-            joueur.vitesse += 2;
-            joueur.force -= 4;
+            joueur.setVitesse(2);
+            joueur.setForce(-4);
         }
     }
 
