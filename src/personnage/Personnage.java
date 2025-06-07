@@ -4,15 +4,15 @@ import jeu.Position;
 
 public abstract class Personnage
 {
-    public String nom;
-    public int PV;
-    public int PVMax;
-    public int force;
-    public int dexterite;
-    public int vitesse;
-    public int initiative;
-    public Position position;
-    public int classeArmure;
+    String nom;
+    int PV;
+    int PVMax;
+    int force;
+    int dexterite;
+    int vitesse;
+    int initiative;
+    Position position;
+    int classeArmure;
 
     public void recevoirDegats(int degats)
     {

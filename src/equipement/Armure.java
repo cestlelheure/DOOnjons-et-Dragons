@@ -50,7 +50,7 @@ public abstract class Armure implements Equipement
     {
         if (estArmureLourde())
         {
-            joueur.vitesse -= 4;
+            joueur.setVitesse(joueur.getVitesse() - 4);
         }
     }
 
@@ -59,7 +59,7 @@ public abstract class Armure implements Equipement
     {
         if (estArmureLourde())
         {
-            joueur.vitesse += 4;
+            joueur.setVitesse(joueur.getVitesse() + 4);
         }
     }
 

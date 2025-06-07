@@ -30,9 +30,9 @@ public class BoogieWoogie implements Sort{
         if (!estCibleValide(personnageCible1) || !estCibleValide(personnageCible2)) {
             return "Les cibles ne sont pas valides pour le sort Boogie Woogie.";
         }
-        Position tempPosition = personnageCible1.position;
-        personnageCible1.position = personnageCible2.position;
-        personnageCible2.position = tempPosition;
+        Position tempPosition = personnageCible1.getPosition();
+        personnageCible1.setPosition(personnageCible2.getPosition());
+        personnageCible2.setPosition(tempPosition);
         return "Les positions de " + personnageCible1.getNom() + " et " + personnageCible2.getNom() + " ont été échangées.";
     }
 
