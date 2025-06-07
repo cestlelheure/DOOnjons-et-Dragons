@@ -51,8 +51,13 @@ public abstract class Arme implements Equipement
     {
         if (estArmeDeGuerre())
         {
+<<<<<<< HEAD
             joueur.setVitesse(-2);
             joueur.setForce(4);
+=======
+            joueur.setVitesse(joueur.getVitesse() - 2);
+            joueur.setForce(joueur.getForce() + 4);
+>>>>>>> 3cf16f2b6554190b7d7149d843e2e2929fbec206
         }
     }
 
@@ -61,8 +66,13 @@ public abstract class Arme implements Equipement
     {
         if (estArmeDeGuerre())
         {
+<<<<<<< HEAD
             joueur.setVitesse(2);
             joueur.setForce(-4);
+=======
+            joueur.setVitesse(joueur.getVitesse() + 2);
+            joueur.setForce(joueur.getForce() - 4);
+>>>>>>> 3cf16f2b6554190b7d7149d843e2e2929fbec206
         }
     }
 

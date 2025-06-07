@@ -4,6 +4,7 @@ import jeu.Position;
 
 public abstract class Personnage
 {
+<<<<<<< HEAD
     private String nom;
     private int PV;
     private int PVMax;
@@ -13,6 +14,17 @@ public abstract class Personnage
     private int initiative;
     private Position position;
     private int classeArmure;
+=======
+    String nom;
+    int PV;
+    int PVMax;
+    int force;
+    int dexterite;
+    int vitesse;
+    int initiative;
+    Position position;
+    int classeArmure;
+>>>>>>> 3cf16f2b6554190b7d7149d843e2e2929fbec206
 
     public void recevoirDegats(int degats)
     {
