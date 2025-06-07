@@ -50,11 +50,7 @@ public abstract class Armure implements Equipement
     {
         if (estArmureLourde())
         {
-<<<<<<< HEAD
-            joueur.setVitesse(-4);
-=======
             joueur.setVitesse(joueur.getVitesse() - 4);
->>>>>>> 3cf16f2b6554190b7d7149d843e2e2929fbec206
         }
     }
 
@@ -63,11 +59,7 @@ public abstract class Armure implements Equipement
     {
         if (estArmureLourde())
         {
-<<<<<<< HEAD
-            joueur.setVitesse(4);
-=======
             joueur.setVitesse(joueur.getVitesse() + 4);
->>>>>>> 3cf16f2b6554190b7d7149d843e2e2929fbec206
         }
     }
 
