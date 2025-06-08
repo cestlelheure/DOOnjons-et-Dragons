@@ -14,23 +14,29 @@ public class ArmeMagique implements Sort{
         return "le personnage détenteur du pouvoir peut choisir une arme détenue par " +
                 "un personnage (mais pas forcément équipée) à améliorer. L'arme gagne alors " +
                 "un bonus de 1 lors des jets d'attaque et de 1 lors des jets de dégâts " +
-                "(les bonus peuvent se cumuler). Les personnages de classe Clerc peuvent " +
-                "lancer le sort Guérison. Les magiciens peuvent lancer n'importe quel sort.";
+                "(les bonus peuvent se cumuler).";
     }
 
     @Override
-    public String lancer(Joueur lanceur, List<Personnage> cible) {
-        if (cible.size() != getNombreCiblesRequises()) {
-            return "Le sort Arme Magique nécessite une seule cible.";
-        }
-        Personnage personnageCible = cible.get(0);
-        if (!estCibleValide(personnageCible)) {
-            return "La cible n'est pas valide pour le sort Arme Magique.";
-        }
-        // Logique pour améliorer l'arme du personnageCible
-        // Exemple : personnageCible.ameliorerArme();
-        return personnageCible.getNom() + " a amélioré son arme.";
+public String lancer(Joueur lanceur, List<Personnage> cible) {
+    if (cible.size() != getNombreCiblesRequises()) {
+        return "Le sort Arme Magique nécessite une seule cible.";
     }
+    Personnage personnageCible = cible.get(0);
+    if (!estCibleValide(personnageCible)) {
+        return "La cible n'est pas valide pour le sort Arme Magique.";
+    }
+    // On cherche une arme détenue par le personnage (équipée ou non)
+    var armes = personnageCible.getInventaire();
+    if (armes == null || armes.isEmpty()) {
+        return personnageCible.getNom() + " ne possède pas d'arme à améliorer.";
+    }
+    // On améliore la première arme trouvée
+    var arme = armes.get(0);
+    arme.ajouterBonusAttaque(1);
+    arme.ajouterBonusDegats(1);
+    return personnageCible.getNom() + " a amélioré son arme " + arme.getNom() + ".";
+}
 
     @Override
     public boolean estCibleValide(Personnage cible) {

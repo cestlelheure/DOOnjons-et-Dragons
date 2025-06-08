@@ -21,7 +21,7 @@ public abstract class Personnage
 
     public void seDeplacer(Position caseDestination)
     {
-        if(this.position.distanceDe(caseDestination) <= this.vitesse)
+        if(this.position.distanceDe(caseDestination) <= this.vitesse / 3)
         {
             this.position = caseDestination;
         }

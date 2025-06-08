@@ -73,12 +73,12 @@ public class InterfaceConsole {
                 }
                 tour++;
                 for(int i = 0; i < 3; i++){
-                    System.out.println("********************************************************************************\n");
+                    System.out.println("********************************************************************************");
                     System.out.println("Donjon " + partie.getDonjonCourant().getDescription());
                     System.out.println("                                    " + personnage.getNom());
                     System.out.println("********************************************************************************\n");
                     System.out.println("Tour " + tour + ":");
-
+                    afficherOrdre();
                     System.out.println(partie.getDonjonCourant().getCarte().afficher());
                     afficherStatsSolo(personnage);
                     Action action = null;
@@ -176,6 +176,37 @@ public class InterfaceConsole {
                                 joueurr.seDeplacer(convertirPosition(caseRamassage));
                             }
                             break;
+                        case COMMENTER:
+                            System.out.println(personnage.getNom() + " - ");
+                            scanner.nextLine();
+                            break;
+                        case LAISSER_COMMENTER:
+                            System.out.println("Maître du Jeu - ");
+                            scanner.nextLine();
+                            break;
+                        case LANCER_SORT:
+                            Joueur joueurSort = (Joueur) personnage;
+                            if(!joueurSort.getSorts().isEmpty()){
+                                System.out.println("Voici vos sorts disponibles : " + joueurSort.getSortsString());
+                                System.out.println("Quel sort voulez-vous lancer ? (Entrez le nom du sort ou 'annuler' pour ne rien faire)");
+                                String sort = scanner.nextLine();
+                                if (sort.equalsIgnoreCase("annuler")) {
+                                    System.out.println("Vous avez choisi de ne rien faire.");
+                                    i -= 1;
+                                    break;
+                                }
+                                if(sort.lancer(jouerSort,)){
+                                    System.out.println("Vous avez lancé le sort : " + sort);
+                                }
+                                else {
+                                    System.out.println("Le sort n'a pas pu être lancé.");
+                                    i -= 1;
+                                }
+                            }
+                            else {
+                                System.out.println("Vous ne connaissez aucun sorts.");
+                                i -= 1;
+                            }
                     }
                 }
             }
@@ -227,28 +258,6 @@ public class InterfaceConsole {
 
     }
 
-    public void afficherStats() {
-        final String RESET = "\033[0m";
-        final String BOLD_RED = "\033[1;31m";
-        final String WHITE = "\033[37m";
-
-        for (int i = 0; i < partie.getPersonnages().size(); i++) {
-            Joueur joueur = partie.getJoueurs().get(i);
-            System.out.println(BOLD_RED + "Joueur " + (i + 1) + " : " + WHITE + joueur.getNom() + " (" + joueur.getRace().getNom() + ", " + joueur.getClasse().getNom() + ")" + RESET);
-            System.out.println(BOLD_RED + "PV : " + WHITE + joueur.getPV() + " / " + joueur.getPVMax() + RESET);
-            System.out.println(BOLD_RED + "Force : " + WHITE + joueur.getForce() + RESET);
-            System.out.println(BOLD_RED + "Dextérité : " + WHITE + joueur.getDexterite() + RESET);
-            System.out.println(BOLD_RED + "Vitesse : " + WHITE + joueur.getVitesse() + RESET);
-            System.out.println(BOLD_RED + "Chance : " + WHITE + joueur.getInitiative() + RESET);
-            System.out.println(BOLD_RED + "Armure : " + WHITE + joueur.getClasseArmure() + RESET);
-            System.out.println(BOLD_RED + "Inventaire : " + WHITE + joueur.getInventaireString() + RESET);
-            System.out.println(BOLD_RED + "Initiative : " + WHITE + joueur.getInitiative() + RESET);
-            if (i < partie.getJoueurs().size() - 1) {
-                System.out.println(BOLD_RED + "------------------------------" + RESET);
-            }
-        }
-    }
-
     public void afficherStatsSolo(Personnage personnage){
         System.out.println(personnage.getNom());
         System.out.println("    Vie : " + personnage.getPV() + " / " + personnage.getPVMax());
@@ -295,16 +304,18 @@ public class InterfaceConsole {
                     case 2 -> Action.DEPLACER;
                     case 3 -> Action.EQUIPER;
                     case 4 -> Action.RAMASSER;
+                    case 5 -> Action.COMMENTER;
+                    case 6 -> Action.LAISSER_COMMENTER;
+                    case 7 -> Action.LANCER_SORT;
                     default -> throw new IllegalArgumentException("Choix invalide.");
                 };
             } catch (NumberFormatException e) {
-                System.out.println("Entrée invalide. Veuillez entrer un nombre entre 1 et 4.");
+                System.out.println("Entrée invalide. Veuillez entrer un nombre entre 1 et 7.");
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
     }
-
 
     public Action recupererActionMonstre() {
         while (true) {
@@ -316,6 +327,7 @@ public class InterfaceConsole {
                 return switch (choix) {
                     case 1 -> Action.ATTAQUER;
                     case 2 -> Action.DEPLACER;
+                    case 3 -> Action.LAISSER_COMMENTER;
                     default -> throw new IllegalArgumentException("Choix invalide.");
                 };
             } catch (NumberFormatException e) {
@@ -326,12 +338,35 @@ public class InterfaceConsole {
         }
     }
 
+    public void afficherOrdre() {
+        int indexActuel = partie.getDonjonCourant().getOrdreJeu().indexOf(partie.getDonjonCourant().getOrdreJeu().get(0));
+        for (int i = 0; i < partie.getDonjonCourant().getOrdreJeu().size(); i++) {
+            Personnage p = partie.getDonjonCourant().getOrdreJeu().get(i);
+            String fleche = (i == indexActuel) ? "-> " : "   ";
+            if (p instanceof Joueur joueur) {
+                String prefix = joueur.getNom().length() >= 3 ? joueur.getNom().substring(0, 3) : joueur.getNom();
+                System.out.println(fleche + prefix + " " + joueur.getNom() + " (" + joueur.getRace().getNom() + " " + joueur.getClasse().getNom() + ", " +
+                        joueur.getPV() + "/" + joueur.getPVMax() + ")");
+            } else if (p instanceof Monstre monstre) {
+                String prefix = "X";
+                if (monstre.getPortee() > 1) {
+                    prefix += "^";
+                } else {
+                    prefix += "(";
+                }
+                prefix += monstre.getNumero();
+                System.out.println(fleche + prefix + " " + monstre.getNom() + " (" + monstre.getPV() + "/" + monstre.getPVMax() + " PV)");
+            } else {
+                System.out.println(fleche + p.getNom() + " (" + p.getPV() + "/" + p.getPVMax() + " PV)");
+            }
+        }
+    }
+
     public void initialiserMonstre() {
         try {
             System.out.println("Entrez le nom du monstre :");
             String nomMonstre = scanner.nextLine();
-            System.out.println("Entrez le numéro du monstre :");
-            int numeroMonstre = Integer.parseInt(scanner.nextLine());
+            int numeroMonstre = partie.getDonjonCourant().getMonstres().size();
             System.out.println("Entrez les PV du monstre :");
             int PV = Integer.parseInt(scanner.nextLine());
             System.out.println("Entrez la force du monstre :");

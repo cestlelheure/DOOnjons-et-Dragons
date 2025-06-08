@@ -6,5 +6,7 @@ public enum Action
     DEPLACER,
     EQUIPER,
     RAMASSER,
-    COMMENTER
+    COMMENTER,
+    LAISSER_COMMENTER,
+    LANCER_SORT;
 }

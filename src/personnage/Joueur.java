@@ -155,6 +155,19 @@ public class Joueur extends Personnage {
         return m_sortsConnus;
     }
 
+    public List<String> getSortsString(){
+        if (m_sortsConnus == null) {
+            m_sortsConnus = new ArrayList<>();
+            classe.initialiserSorts(this);
+        }
+        List<String> noms = new ArrayList<>();
+        for (Sort sort : m_sortsConnus) {
+            noms.add(sort.getNom());
+            System.out.println(sort.getNom());
+        }
+        return noms;
+    }
+
     public Race getRace() {
         return this.race;
     }

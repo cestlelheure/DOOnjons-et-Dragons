@@ -23,19 +23,17 @@ public class Guerison implements Sort{
 
     @Override
     public String lancer(Joueur lanceur, List<Personnage> cible) {
-        /*if (cible.size() != getNombreCiblesRequises()) {
+        if (cible.size() != getNombreCiblesRequises()) {
             return "Le sort de guérison nécessite une seule cible.";
         }
         Personnage personnageCible = cible.get(0);
         if (!estCibleValide(personnageCible)) {
             return "La cible n'est pas valide pour le sort de guérison.";
         }
-        int pointsDeVieRecuperes = Des.lancer1D10();
-        personnageCible.recupererPointsDeVie(pointsDeVieRecuperes);
+        int pointsDeVieRecuperes = Des.lancer(1,10);
+        personnageCible.setPV(personnageCible.getPV() + pointsDeVieRecuperes);
         return personnageCible.getNom() + " a récupéré " + pointsDeVieRecuperes + " points de vie.";
 
-         */
-        return "";
     }
 
     @Override
