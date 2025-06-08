@@ -296,6 +296,7 @@ package jeu {
         + <<create>> Position(x : Integer, y : Integer)
         + getX() : Integer
         + getY() : Integer
+        + hashCode() : Integer
         + equals(autre : Object) : Boolean
         + distanceDe(autre : Position) : Integer
     }
@@ -311,7 +312,6 @@ package jeu {
         + ajouterObstacle(position : Position)
         + ajouterEquipement(position : Position, equipement : Equipement)
         + placerPersonnage(position : Position, personnage : Personnage)
-        + deplacerPersonnage(debut : Position, fin : Position)
         + estAccessible(position : Position) : Boolean
         + getEquipement(position : Position) : Equipement
         + retirerEquipement(position : Position) : Equipement
