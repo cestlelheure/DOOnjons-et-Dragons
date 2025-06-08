@@ -8,8 +8,10 @@ import personnage.Monstre;
 import personnage.Personnage;
 import personnage.classe.Classe;
 import personnage.race.Race;
+import sort.Sort;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class InterfaceConsole {
@@ -27,191 +29,220 @@ public class InterfaceConsole {
 
         maitreDuJeu.setPartie(partie);
         creerJoueur();
-        for(int i = 0; i < partie.getJoueurs().size(); i++){
-            Joueur joueur = partie.getJoueurs().get(i);
-            System.out.println("Bienvenue " + joueur.getNom() + " !");
-            System.out.println("Voici vos stats : ");
-            afficherStatsSolo(joueur);
-            System.out.println("Souhaitez-vous équiper un équipement ? (O/N)");
-            String reponse = scanner.nextLine();
-            equiper(reponse, joueur);
-        }
-        System.out.println("Le Maître du Jeu pose le contexte...");
-        System.out.print("Maître du Jeu - ");
-        String contexte = scanner.nextLine();
-        maitreDuJeu.creerDonjon(contexte);
-        System.out.println("Le Maître du Jeu a créé le donjon.");
-        System.out.println("Le Maître du Jeu créé les monstres...");
-        initialiserMonstre();
-        System.out.println("Créer un nouveau monstre ? (O/N)");
-        String reponse = scanner.nextLine();
-        while (reponse.equalsIgnoreCase("O")) {
+        for(int d = 1; d < 3; d++){
+            for(int i = 0; i < partie.getJoueurs().size(); i++){
+                Joueur joueur = partie.getJoueurs().get(i);
+                System.out.println(joueur.getNom() + " voici vos stats :");
+                afficherStatsSolo(joueur);
+                System.out.println("Souhaitez-vous équiper un équipement ? (O/N)");
+                String reponse = scanner.nextLine();
+                equiper(reponse, joueur);
+            }
+            System.out.println("Le Maître du Jeu pose le contexte...");
+            System.out.print("Maître du Jeu - ");
+            String contexte = scanner.nextLine();
+            maitreDuJeu.creerDonjon(contexte);
+            System.out.println("Le Maître du Jeu a créé le donjon.");
+            System.out.println("Le Maître du Jeu créé les monstres...");
             initialiserMonstre();
             System.out.println("Créer un nouveau monstre ? (O/N)");
-            reponse = scanner.nextLine();
-        }
-        System.out.println("Le Maître du Jeu créé les dimensions du donjon...");
-        maitreDuJeu.creerDimensionsDonjon();
-        System.out.println("Le Maître du Jeu positionne les personnages dans le donjon...");
-        maitreDuJeu.positionnerPersonnages(partie.getPersonnages());
-        System.out.println("Le Maître du jeu à positionné les personnages dans le donjon.");
+            String reponse = scanner.nextLine();
+            while (reponse.equalsIgnoreCase("O")) {
+                initialiserMonstre();
+                System.out.println("Créer un nouveau monstre ? (O/N)");
+                reponse = scanner.nextLine();
+            }
+            System.out.println("Le Maître du Jeu créé les dimensions du donjon...");
+            maitreDuJeu.creerDimensionsDonjon();
+            System.out.println("Le Maître du Jeu positionne les personnages dans le donjon...");
+            maitreDuJeu.positionnerPersonnages(partie.getPersonnages());
+            System.out.println("Le Maître du jeu à positionné les personnages dans le donjon.");
 
-        for(int i = 0; i < partie.getPersonnages().size(); i++){
-            Personnage personnage = partie.getPersonnages().get(i);
-            System.out.println(personnage.getNom() + " lance 1D20 pour déterminer l'initiative !");
-            personnage.setInitiative(personnage.getInitiative() + Des.lancer1D20());
-            System.out.println("L'initiative de " + partie.getPersonnages().get(i).getNom() + " est maintenant de : " + personnage.getInitiative());
-        }
-        System.out.println("L'initiative est déterminée, voici l'ordre du jeu : ");
-        System.out.println(partie.getDonjonCourant().getOrdreJeuString());
-        System.out.println("Le jeu peut commencer !");
-        while(!partie.getDonjonCourant().estTerminee()){
-            int tour = 0;
-            for (Personnage personnage : partie.getDonjonCourant().getOrdreJeu()) {
-                if (partie.getDonjonCourant().estTerminee()) {
-                    break;
-                }
-                tour++;
-                for(int i = 0; i < 3; i++){
-                    System.out.println("********************************************************************************");
-                    System.out.println("Donjon " + partie.getDonjonCourant().getDescription());
-                    System.out.println("                                    " + personnage.getNom());
-                    System.out.println("********************************************************************************\n");
-                    System.out.println("Tour " + tour + ":");
-                    afficherOrdre();
-                    System.out.println(partie.getDonjonCourant().getCarte().afficher());
-                    afficherStatsSolo(personnage);
-                    Action action = null;
-                    System.out.println(personnage.getNom() + " il vous reste " + (3- i) + " actions que souhaitez-vous faire ?");
-                    if(personnage instanceof Joueur){
-                        action = recupererActionJoueur();
+            for(int i = 0; i < partie.getPersonnages().size(); i++){
+                Personnage personnage = partie.getPersonnages().get(i);
+                System.out.println(personnage.getNom() + " lance 1D20 pour déterminer l'initiative !");
+                personnage.setInitiative(personnage.getInitiative() + Des.lancer1D20());
+                System.out.println("L'initiative de " + partie.getPersonnages().get(i).getNom() + " est maintenant de : " + personnage.getInitiative());
+            }
+            System.out.println("L'initiative est déterminée, voici l'ordre du jeu : ");
+            System.out.println(partie.getDonjonCourant().getOrdreJeuString());
+            System.out.println("Le jeu peut commencer !");
+            while(!partie.getDonjonCourant().estTerminee()){
+                int tour = 0;
+                for (Personnage personnage : partie.getDonjonCourant().getOrdreJeu()) {
+                    if (partie.getDonjonCourant().estTerminee()) {
+                        break;
                     }
-                    else{
-                        action = recupererActionMonstre();
-                    }
-                    switch (action) {
-                        case ATTAQUER :
-                            if(personnage instanceof Joueur) {
-                                Joueur joueur = (Joueur) personnage;
-                                System.out.println("Voici les monstres disponibles : " + partie.getDonjonCourant().getMonstresString());
-                                System.out.println("Qui voulez-vous attaquer ? (Entrez le nom du monstre)");
-                                String cible = scanner.nextLine();
-                                Monstre monstreCible = null;
-                                for (Monstre m : partie.getDonjonCourant().getMonstres()) {
-                                    if (m.getNom().equalsIgnoreCase(cible.trim())) {
-                                        monstreCible = m;
-                                        break;
+                    tour++;
+                    for(int i = 0; i < 3; i++){
+                        System.out.println("********************************************************************************");
+                        System.out.println("Donjon " + d + ": " + partie.getDonjonCourant().getDescription());
+                        System.out.println("                                    " + personnage.getNom());
+                        System.out.println("********************************************************************************\n");
+                        System.out.println("Tour " + tour + ":");
+                        afficherOrdre();
+                        System.out.println(partie.getDonjonCourant().getCarte().afficher());
+                        afficherStatsSolo(personnage);
+                        Action action = null;
+                        System.out.println(personnage.getNom() + " il vous reste " + (3- i) + " actions que souhaitez-vous faire ?");
+                        if(personnage instanceof Joueur){
+                            action = recupererActionJoueur();
+                        }
+                        else{
+                            action = recupererActionMonstre();
+                        }
+                        switch (action) {
+                            case ATTAQUER:
+                                if (personnage instanceof Joueur) {
+                                    Joueur joueur = (Joueur) personnage;
+                                    System.out.println("Voici les monstres disponibles : " + partie.getDonjonCourant().getMonstresString());
+                                    System.out.println("Qui voulez-vous attaquer ? (Entrez le nom du monstre)");
+                                    String cible = scanner.nextLine();
+                                    Monstre monstreCible = null;
+                                    for (Monstre m : partie.getDonjonCourant().getMonstres()) {
+                                        if (m.getNom().equalsIgnoreCase(cible.trim())) {
+                                            monstreCible = m;
+                                            break;
+                                        }
+                                    }
+                                    if (monstreCible != null) {
+                                        joueur.attaquer(monstreCible);
+                                    } else {
+                                        System.out.println("Monstre introuvable.");
+                                        i -= 1;
+                                    }
+                                    if (monstreCible.getPV() <= 0) {
+                                        partie.getDonjonCourant().getMonstres().remove(monstreCible);
+                                        partie.getDonjonCourant().getOrdreJeu().remove(monstreCible);
+                                    }
+                                    if (partie.getDonjonCourant().estTerminee()) {
+                                        System.out.println("Tous les monstres ont été vaincus !");
+                                        return;
+                                    }
+                                } else {
+                                    Monstre monstre = (Monstre) personnage;
+                                    System.out.print("Maitre du Jeu - " + monstre.getNom() + " attaque ");
+                                    String nomCible = scanner.nextLine();
+                                    Personnage ciblePersonnage = null;
+                                    for (Personnage p : partie.getPersonnages()) {
+                                        if (p.getNom().equalsIgnoreCase(nomCible)) {
+                                            ciblePersonnage = p;
+                                            break;
+                                        }
+                                    }
+                                    if (ciblePersonnage != null) {
+                                        monstre.attaquer(ciblePersonnage);
+                                    } else {
+                                        System.out.println("Cible introuvable.");
                                     }
                                 }
-                                if (monstreCible != null) {
-                                    joueur.attaquer(monstreCible);
-                                } else {
-                                    System.out.println("Monstre introuvable.");
-                                    i-= 1;
-                                }
-                                if(monstreCible.getPV() <= 0) {
-                                    partie.getDonjonCourant().getMonstres().remove(monstreCible);
-                                    partie.getDonjonCourant().getOrdreJeu().remove(monstreCible);
-                                }
-                                if(partie.getDonjonCourant().estTerminee()) {
-                                    System.out.println("Tous les monstres ont été vaincus !");
-                                    return;
-                                }
-                            }
-                            else {
-                                Monstre monstre = (Monstre) personnage;
-                                System.out.print("Maitre du Jeu - " + monstre.getNom() + " attaque ");
-                                String nomCible = scanner.nextLine();
-                                Personnage ciblePersonnage = null;
-                                for (Personnage p : partie.getPersonnages()) {
-                                    if (p.getNom().equalsIgnoreCase(nomCible)) {
-                                        ciblePersonnage = p;
-                                        break;
-                                    }
-                                }
-                                if (ciblePersonnage != null) {
-                                    monstre.attaquer(ciblePersonnage);
-                                } else {
-                                    System.out.println("Cible introuvable.");
-                                }
-                            }
-                            break;
-                        case DEPLACER :
-                            System.out.println("Sur quelle case souhaitez vous vous déplacer ? (RAPPEL : Votre vitesse est de " + personnage.getVitesse() + ")");
-                            String caseDestination = scanner.nextLine();
-                            personnage.seDeplacer(convertirPosition(caseDestination));
-                            break;
-                        case EQUIPER :
-                            Joueur joueur = (Joueur) personnage;
-                            System.out.println("Voici votre inventaire : " + joueur.getInventaireString());
-                            System.out.println("Voici votre équipement actuel : " + joueur.getEquipementPorte());
-                            System.out.println("RAPPEL : Vous ne pouvez équiper qu'une arme et qu'une armure à la fois.");
-                            System.out.println("Quel équipement voulez-vous équiper ? (Entrez le nom de l'équipement ou 'annuler' pour ne rien faire (cela ne vous coûtera pas de tour))");
-                            String equipement = scanner.nextLine();
-                            if (equipement.equalsIgnoreCase("annuler")) {
-                                System.out.println("Vous avez choisi de ne rien équiper.");
-                                i -= 1;
                                 break;
-                            }
-                            Equipement equipementAEquiper = null;
-                            for (Equipement eq : joueur.getInventaire()) {
-                                if (eq.getNom().equalsIgnoreCase(equipement.trim())) {
-                                    equipementAEquiper = eq;
-                                    break;
-                                }
-                            }
-                            if (equipementAEquiper != null) {
-                                joueur.equiper(equipementAEquiper);
-                            } else {
-                                System.out.println("Équipement introuvable dans votre inventaire.");
-                                i -= 1;
-                            }
-                            break;
-                        case RAMASSER :
-                            Joueur joueurr = (Joueur) personnage;
-                            System.out.println("Voici les équipements disponibles dans le donjon : " + partie.getDonjonCourant().getEquipementString());
-                            System.out.println("Entrer la case de l'équipement à ramasser : ");
-                            String caseRamassage = scanner.nextLine();
-                            if(partie.getDonjonCourant().getEquipement().containsKey(convertirPosition(caseRamassage))){
-                                joueurr.seDeplacer(convertirPosition(caseRamassage));
-                            }
-                            break;
-                        case COMMENTER:
-                            System.out.println(personnage.getNom() + " - ");
-                            scanner.nextLine();
-                            break;
-                        case LAISSER_COMMENTER:
-                            System.out.println("Maître du Jeu - ");
-                            scanner.nextLine();
-                            break;
-                        case LANCER_SORT:
-                            Joueur joueurSort = (Joueur) personnage;
-                            if(!joueurSort.getSorts().isEmpty()){
-                                System.out.println("Voici vos sorts disponibles : " + joueurSort.getSortsString());
-                                System.out.println("Quel sort voulez-vous lancer ? (Entrez le nom du sort ou 'annuler' pour ne rien faire)");
-                                String sort = scanner.nextLine();
-                                if (sort.equalsIgnoreCase("annuler")) {
-                                    System.out.println("Vous avez choisi de ne rien faire.");
+                            case DEPLACER:
+                                System.out.println("Sur quelle case souhaitez vous vous déplacer ? (RAPPEL : Votre vitesse est de " + personnage.getVitesse() + ")");
+                                String caseDestination = scanner.nextLine();
+                                personnage.seDeplacer(convertirPosition(caseDestination));
+                                break;
+                            case EQUIPER:
+                                Joueur joueur = (Joueur) personnage;
+                                System.out.println("Voici votre inventaire : " + joueur.getInventaireString());
+                                System.out.println("Voici votre équipement actuel : " + joueur.getEquipementPorte());
+                                System.out.println("RAPPEL : Vous ne pouvez équiper qu'une arme et qu'une armure à la fois.");
+                                System.out.println("Quel équipement voulez-vous équiper ? (Entrez le nom de l'équipement ou 'annuler' pour ne rien faire (cela ne vous coûtera pas de tour))");
+                                String equipement = scanner.nextLine();
+                                if (equipement.equalsIgnoreCase("annuler")) {
+                                    System.out.println("Vous avez choisi de ne rien équiper.");
                                     i -= 1;
                                     break;
                                 }
-                                if(sort.lancer(jouerSort,)){
-                                    System.out.println("Vous avez lancé le sort : " + sort);
+                                Equipement equipementAEquiper = null;
+                                for (Equipement eq : joueur.getInventaire()) {
+                                    if (eq.getNom().equalsIgnoreCase(equipement.trim())) {
+                                        equipementAEquiper = eq;
+                                        break;
+                                    }
+                                }
+                                if (equipementAEquiper != null) {
+                                    joueur.equiper(equipementAEquiper);
+                                } else {
+                                    System.out.println("Équipement introuvable dans votre inventaire.");
+                                    i -= 1;
+                                }
+                                break;
+                            case RAMASSER:
+                                Joueur joueurr = (Joueur) personnage;
+                                System.out.println("Voici les équipements disponibles dans le donjon : " + partie.getDonjonCourant().getEquipementString());
+                                System.out.println("Entrer la case de l'équipement à ramasser : ");
+                                String caseRamassage = scanner.nextLine();
+                                if (partie.getDonjonCourant().getEquipement().containsKey(convertirPosition(caseRamassage))) {
+                                    joueurr.seDeplacer(convertirPosition(caseRamassage));
+                                }
+                                break;
+                            case COMMENTER:
+                                System.out.print(personnage.getNom() + " - ");
+                                scanner.nextLine();
+                                break;
+                            case LAISSER_COMMENTER:
+                                System.out.print("Maître du Jeu - ");
+                                scanner.nextLine();
+                                break;
+                            case LANCER_SORT:
+                                Joueur joueurSort = (Joueur) personnage;
+                                if (!joueurSort.getSorts().isEmpty()) {
+                                    System.out.println("Voici vos sorts disponibles : " + joueurSort.getSortsString());
+                                    System.out.println("Quel sort voulez-vous lancer ? (Entrez le nom du sort ou 'annuler' pour ne rien faire)");
+                                    String nomSort = scanner.nextLine();
+                                    if (nomSort.equalsIgnoreCase("annuler")) {
+                                        System.out.println("Vous avez choisi de ne rien faire.");
+                                        i -= 1;
+                                        break;
+                                    }
+                                    Sort sortChoisi = null;
+                                    for (Sort s : joueurSort.getSorts()) {
+                                        if (s.getNom().equalsIgnoreCase(nomSort.trim())) {
+                                            sortChoisi = s;
+                                            break;
+                                        }
+                                    }
+                                    if (sortChoisi == null) {
+                                        System.out.println("Sort introuvable.");
+                                        i -= 1;
+                                        break;
+                                    }
+                                    int nbCibles = sortChoisi.getNombreCiblesRequises();
+                                    List<Personnage> cibles = new ArrayList<>();
+                                    for (int c = 0; c < nbCibles; c++) {
+                                        System.out.println("Entrez le nom de la cible " + (c + 1) + " :");
+                                        String nomCible = scanner.nextLine();
+                                        Personnage cibleTrouvee = null;
+                                        for (Personnage p : partie.getPersonnages()) {
+                                            if (p.getNom().equalsIgnoreCase(nomCible.trim())) {
+                                                cibleTrouvee = p;
+                                                break;
+                                            }
+                                        }
+                                        if (cibleTrouvee == null) {
+                                            System.out.println("Cible introuvable.");
+                                            c -= 1;
+                                            continue;
+                                        }
+                                        cibles.add(cibleTrouvee);
+                                    }
+                                    String resultat = sortChoisi.lancer(joueurSort, cibles);
+                                    System.out.println(resultat);
                                 }
                                 else {
-                                    System.out.println("Le sort n'a pas pu être lancé.");
+                                    System.out.println("Vous ne connaissez aucun sorts.");
                                     i -= 1;
                                 }
-                            }
-                            else {
-                                System.out.println("Vous ne connaissez aucun sorts.");
-                                i -= 1;
-                            }
+                        }
                     }
                 }
             }
         }
+        System.out.println("Victoire ! Bien joué à tous les joueurs !");
     }
+
+
 
     public void creerJoueur() {
         System.out.print("Entrez le nombre de joueurs (3 à 5) : ");
@@ -297,6 +328,9 @@ public class InterfaceConsole {
                 System.out.println("2. Se déplacer");
                 System.out.println("3. S'équiper");
                 System.out.println("4. Ramasser un équipement");
+                System.out.println("5. Commenter");
+                System.out.println("6. Laisser le Maître du Jeu commenter");
+                System.out.println("7. Lancer un sort");
                 String input = scanner.nextLine().trim();
                 int choix = Integer.parseInt(input);
                 return switch (choix) {
@@ -366,24 +400,35 @@ public class InterfaceConsole {
         try {
             System.out.println("Entrez le nom du monstre :");
             String nomMonstre = scanner.nextLine();
-            int numeroMonstre = partie.getDonjonCourant().getMonstres().size();
+            int numeroMonstre = partie.getDonjonCourant().getMonstres().size() + 1;
+            System.out.println("Le monstre est un mélée ? (O/N)");
+            String reponseMelee = scanner.nextLine();
+            boolean estMelee = reponseMelee.equalsIgnoreCase("O");
+            int force;
+            int dexterite;
+            int portee = 0;
+            if(estMelee){
+                System.out.println("Entrez la force du monstre :");
+                force = Integer.parseInt(scanner.nextLine());
+                dexterite = 0;
+                portee = 1;
+            }
+            else {
+                System.out.println("Entrez la dextérité du monstre :");
+                dexterite = Integer.parseInt(scanner.nextLine());
+                force = 0;
+                System.out.println("Entrez la portée du monstre :");
+                portee = Integer.parseInt(scanner.nextLine());
+            }
             System.out.println("Entrez les PV du monstre :");
             int PV = Integer.parseInt(scanner.nextLine());
-            System.out.println("Entrez la force du monstre :");
-            int force = Integer.parseInt(scanner.nextLine());
-            System.out.println("Entrez la dextérité du monstre :");
-            int dexterite = Integer.parseInt(scanner.nextLine());
             System.out.println("Entrez la vitesse du monstre :");
             int vitesse = Integer.parseInt(scanner.nextLine());
             System.out.println("Entrez l'initiative du monstre :");
             int initiative = Integer.parseInt(scanner.nextLine());
-            System.out.println("Entrez la portée du monstre :");
-            int portee = Integer.parseInt(scanner.nextLine());
-            System.out.println("Entrez les dégâts du monstre :");
-            int degats = Integer.parseInt(scanner.nextLine());
             System.out.println("Entrez la classe d'armure du monstre :");
             int classeArmure = Integer.parseInt(scanner.nextLine());
-            partie.creerMonstre(nomMonstre, numeroMonstre, PV, force, dexterite, vitesse, initiative, portee, degats, classeArmure);
+            partie.creerMonstre(nomMonstre, numeroMonstre, PV, force, dexterite, vitesse, initiative, portee, classeArmure);
         } catch (NumberFormatException e) {
             System.out.println("Entrée invalide : veuillez entrer un nombre entier pour les valeurs numériques.");
             initialiserMonstre();

@@ -38,9 +38,9 @@ public class Partie
         return joueur;
     }
 
-    public Monstre creerMonstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int degats, int classeArmure)
+    public Monstre creerMonstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int classeArmure)
     {
-        Monstre monstre = new Monstre(espece, numero, PV, force, dexterite, vitesse, initiative, portee, degats, classeArmure);
+        Monstre monstre = new Monstre(espece, numero, PV, force, dexterite, vitesse, initiative, portee, classeArmure);
         personnages.add(monstre);
         getDonjonCourant().getMonstres().add(monstre);
         return monstre;

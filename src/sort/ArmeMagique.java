@@ -18,25 +18,26 @@ public class ArmeMagique implements Sort{
     }
 
     @Override
-public String lancer(Joueur lanceur, List<Personnage> cible) {
-    if (cible.size() != getNombreCiblesRequises()) {
-        return "Le sort Arme Magique nécessite une seule cible.";
+    public String lancer(Joueur lanceur, List<Personnage> cible) {
+        /*if (cible.size() != getNombreCiblesRequises()) {
+            return "Le sort Arme Magique nécessite une seule cible.";
+        }
+        Personnage personnageCible = cible.get(0);
+        if (!estCibleValide(personnageCible)) {
+            return "La cible n'est pas valide pour le sort Arme Magique.";
+        }
+        // On cherche une arme détenue par le personnage (équipée ou non)
+        var armes = personnageCible.getInventaire();
+        if (armes == null || armes.isEmpty()) {
+            return personnageCible.getNom() + " ne possède pas d'arme à améliorer.";
+        }
+        // On améliore la première arme trouvée
+        var arme = armes.get(0);
+        arme.ajouterBonusAttaque(1);
+        arme.ajouterBonusDegats(1);
+        return personnageCible.getNom() + " a amélioré son arme " + arme.getNom() + ".";*/
+        return "";
     }
-    Personnage personnageCible = cible.get(0);
-    if (!estCibleValide(personnageCible)) {
-        return "La cible n'est pas valide pour le sort Arme Magique.";
-    }
-    // On cherche une arme détenue par le personnage (équipée ou non)
-    var armes = personnageCible.getInventaire();
-    if (armes == null || armes.isEmpty()) {
-        return personnageCible.getNom() + " ne possède pas d'arme à améliorer.";
-    }
-    // On améliore la première arme trouvée
-    var arme = armes.get(0);
-    arme.ajouterBonusAttaque(1);
-    arme.ajouterBonusDegats(1);
-    return personnageCible.getNom() + " a amélioré son arme " + arme.getNom() + ".";
-}
 
     @Override
     public boolean estCibleValide(Personnage cible) {

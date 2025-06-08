@@ -2,18 +2,19 @@ package personnage;
 
 import jeu.Des;
 
+import java.util.Scanner;
+
 public class Monstre extends Personnage{
     private final String m_espece;
     private final int m_numero;
     private int portee;
-    private int degats;
+    private boolean estMelee;
 
-    public Monstre(String m_espece, int m_numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int degats, int classeArmure) {
+    public Monstre(String m_espece, int m_numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int classeArmure) {
         super();
         this.m_espece = m_espece;
         this.m_numero = m_numero;
         this.portee = portee;
-        this.degats = degats;
 
         this.setNom(m_espece);
         this.setClasseArmure(classeArmure);
@@ -26,15 +27,19 @@ public class Monstre extends Personnage{
     }
 
     public int attaquer(Personnage cible) {
+        Scanner scanner = new Scanner(System.in);
         if(this.getPosition().distanceDe(cible.getPosition()) > this.getPortee()){
+            System.out.println("Le monstre " + this.getNom() + " est trop loin pour attaquer " + cible.getNom() + ".");
             return 0;
         }
         int degats = Des.lancer1D20();
+        System.out.println("Le monstre " + this.getNom() + " attaque " + cible.getNom() + " et lance un dé de 20 : " + degats);
+        scanner.nextLine();
         if(estMelee()){
-            degats += Des.lancer(1, this.getForce());
+            degats += this.getForce();
         }
         else{
-            degats += Des.lancer(1, this.getDexterite());
+            degats += this.getDexterite();
         }
         if(degats > cible.getClasseArmure()){
             degats -= cible.getClasseArmure();
