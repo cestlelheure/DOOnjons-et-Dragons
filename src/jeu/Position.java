@@ -30,6 +30,12 @@ public class Position
         return false;
     }
 
+    @Override
+    public int hashCode()
+    {
+        return 31 * x + y;
+    }
+
     public int distanceDe(Position autre)
     {
         return (int) Math.sqrt(Math.pow(this.x - autre.getX(), 2) + Math.pow(this.y - autre.getY(), 2));

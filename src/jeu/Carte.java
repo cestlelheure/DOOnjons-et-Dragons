@@ -28,12 +28,18 @@ public class Carte
 
     public void ajouterObstacle(Position position)
     {
-        obstacle.add(position);
+        if (estAccessible(position))
+        {
+            obstacle.add(position);
+        }
     }
 
     public void ajouterEquipement(Position position, Equipement equipement)
     {
-        this.equipement.put(position, equipement);
+        if (estAccessible(position))
+        {
+            this.equipement.put(position, equipement);
+        }
     }
 
     public void placerPersonnage(Position position, Personnage personnage)
@@ -44,17 +50,9 @@ public class Carte
         }
     }
 
-    public void deplacerPersonnage(Position Debut, Position Fin)
-    {
-        if (estAccessible(Debut) && estAccessible(Fin))
-        {
-            personnages.put(Fin, personnages.remove(Debut));
-        }
-    }
-
     public boolean estAccessible(Position position)
     {
-        return !obstacle.contains(position) && !personnages.containsKey(position);
+        return !obstacle.contains(position) && !personnages.containsKey(position) && !equipement.containsKey(position);
     }
 
     public Map<Position, Equipement> getEquipement()
@@ -105,24 +103,26 @@ public class Carte
         }
         sb.append("*\n");
 
-        for (int y = 1; y <= hauteur; y++)
+        for (int y = 0; y < hauteur; y++)
         {
-            if (y < 10)
+            int displayY = y + 1;
+
+            if (displayY < 10)
             {
-                sb.append(y).append("  |  ");
+                sb.append(displayY).append("  |  ");
             }
-            else if (y < 100)
+            else if (displayY < 100)
             {
-                sb.append(y).append(" |  ");
+                sb.append(displayY).append(" |  ");
             }
             else
             {
-                sb.append(y).append("|  ");
+                sb.append(displayY).append("|  ");
             }
 
             for (int x = 0; x < largeur; x++)
             {
-                Position pos = new Position(x, y - 1);
+                Position pos = new Position(x, y);
 
                 if (obstacle.contains(pos))
                 {
