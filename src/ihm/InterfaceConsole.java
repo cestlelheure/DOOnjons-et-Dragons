@@ -57,7 +57,18 @@ public class InterfaceConsole {
             System.out.println("Le Maître du Jeu positionne les personnages dans le donjon...");
             maitreDuJeu.positionnerPersonnages(partie.getPersonnages());
             System.out.println("Le Maître du jeu à positionné les personnages dans le donjon.");
-
+            System.out.println("Souhaitez vous ajouter un équipement dans le donjon ? (O/N)");
+            String reponseEquipement = scanner.nextLine();
+            while(reponseEquipement.equalsIgnoreCase("O")){
+                partie.getDonjonCourant().getCarte().afficher();
+                maitreDuJeu.positionnerEquipements();
+            }
+            System.out.println("Souhaitez-vous ajouter un obstacle ? (O/N)");
+            String reponseObstacle = scanner.nextLine();
+            while(reponseObstacle.equalsIgnoreCase("O")){
+                partie.getDonjonCourant().getCarte().afficher();
+                maitreDuJeu.ajouterObstacle();
+            }
             for(int i = 0; i < partie.getPersonnages().size(); i++){
                 Personnage personnage = partie.getPersonnages().get(i);
                 System.out.println(personnage.getNom() + " lance 1D20 pour déterminer l'initiative !");
