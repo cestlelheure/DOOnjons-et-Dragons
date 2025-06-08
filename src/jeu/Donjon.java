@@ -45,21 +45,8 @@ public class Donjon {
         }
     }
 
-    public void demarrerCombat() {
-        determinerOrdreInitiative();
-        personnageCourant = 0;
-    }
-
     public void determinerOrdreInitiative() {
         ordreJeu.sort(Comparator.comparingInt(Personnage::getInitiative).reversed());
-    }
-
-    public Personnage tourSuivant() {
-        if (ordreJeu.isEmpty()) {
-            return null;
-        }
-        personnageCourant = (personnageCourant + 1) % ordreJeu.size();
-        return ordreJeu.get(personnageCourant);
     }
 
     public String executerAction(Action action) {
@@ -151,6 +138,14 @@ public class Donjon {
         return monstres;
     }
 
+    public String getMonstresString() {
+        StringBuilder noms = new StringBuilder();
+        for (Monstre monstre : monstres) {
+            noms.append(monstre.getNom()).append(" ; ");
+        }
+        return noms.toString();
+    }
+
     public String getEquipementString() {
         String equipements = "";
         for (var entry : equipement.entrySet()) {
@@ -162,6 +157,5 @@ public class Donjon {
    public HashMap<Position, Equipement> getEquipement() {
         return equipement;
     }
-
 
 }

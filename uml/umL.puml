@@ -17,15 +17,15 @@ package personnage {
         # position : Position
         # classeArmure : Integer
 
-        + recevoirDegats(degats : Integer) : void
-        + seDeplacer(distance : Integer) : void
+        + recevoirDegats(degats : Integer)
+        + seDeplacer(distance : Integer)
         + estVivant() : Boolean
         + getInitiative() : Integer
         + getVitesse() : Integer
         + getForce() : Integer
         + getDexterite() : Integer
         + getPosition() : Position
-        + setPosition(position : Position) : void
+        + setPosition(position : Position)
         + getNom() : String
         + getClasseArmure() : Integer
         + getPV() : Integer
@@ -47,13 +47,13 @@ package personnage {
         + getInventaire() : List<Equipement>
         + getEquipementPorte() : Map<TypeEquipement, Equipement>
         + getForce() : Integer
-        + setForce(force : Integer) : void
+        + setForce(force : Integer)
         + getDexterite() : Integer
-        + setDexterite(dexterite : Integer) : void
+        + setDexterite(dexterite : Integer)
         + getVitesse() : Integer
-        + setVitesse(vitesse : Integer) : void
+        + setVitesse(vitesse : Integer)
         + getInitiative() : Integer
-        + setInitiative(initiative : Integer) : void
+        + setInitiative(initiative : Integer)
         + getPV() : Integer
         + setPV(pv : Integer) : void
         + getPortee() : Integer

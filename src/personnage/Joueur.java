@@ -39,8 +39,6 @@ public class Joueur extends Personnage {
             Equipement ancien = equipementPorte.get(type);
             ancien.retirerEffet(this);
         }
-
-        // On équipe le nouvel équipement
         equipementPorte.put(type, equipement);
         equipement.appliquerEffet(this);
     }
@@ -51,29 +49,35 @@ public class Joueur extends Personnage {
 
     public int attaquer(Monstre cible) {
         Scanner scanner = new Scanner(System.in);
+        if(this.getArme() == null){
+            System.out.println("Vous n'avez pas d'arme équipée pour attaquer " + cible.getNom() + ".");
+            return 0;
+        }
         if(this.getPosition().distanceDe(cible.getPosition()) > this.getPortee()){
+            System.out.println("Vous êtes trop loin pour attaquer " + cible.getNom() + ".");
             return 0;
         }
         System.out.println("Lancer un dé de 20 (appuyez sur n'importe quelle touche)");
         scanner.nextLine();
         int degats = Des.lancer1D20();
         System.out.println("Vous avez fait " + degats);
-        if(estDistance()){
+        if(!estDistance()){
             System.out.print("Votre attaque est de " + degats + "+");
-            degats += Des.lancer(1, this.getForce());
+            degats += this.getForce();
             System.out.println(this.getForce() + "(force) = " + degats);
         }
         else{
             System.out.print("Votre attaque est de " + degats + "+");
-            degats += Des.lancer(1, this.getDexterite());
+            degats += this.getDexterite();
             System.out.println(this.getDexterite() + "(dextérité) = " + degats);
         }
 
         if(degats > cible.getClasseArmure()){
+            System.out.println("Votre attaque perce l'armure de " + cible.getNom() + "(" + cible.getClasseArmure() + ").");
             System.out.println("Lancez " + this.getArme().getDegats() + " pour infliger des dégâts (appuyez sur n'importe quelle touche)");
             scanner.nextLine();
             degats = this.utiliserArme();
-            System.out.println(cible.getNom() + "subit " + degats + " dégâts !");
+            System.out.println(cible.getNom() + " subit " + degats + " dégâts !");
             cible.recevoirDegats(degats);
             if (!cible.estVivant()) {
                 System.out.println(cible.getNom() + " est mort !");
@@ -86,14 +90,6 @@ public class Joueur extends Personnage {
             System.out.println("L'attaque a échoué, " + cible.getNom() + " n'a pas subi de dégâts.");
         }
         return 0;
-    }
-
-    private int getModificateurForce() {
-        return (this.getForce() - 10) / 2;
-    }
-
-    private int getModificateurDexterite() {
-        return (this.getDexterite() - 10) / 2;
     }
 
     public boolean estDistance(){
@@ -109,12 +105,16 @@ public class Joueur extends Personnage {
         return false;
     }
 
-    public List<String> getInventaire() {
+    public List<String> getInventaireString() {
         List<String> noms = new ArrayList<>();
         for (Equipement e : inventaire) {
             noms.add(e.getNom() + " (" + e.getStats() + ")");
         }
         return noms;
+    }
+
+    public List<Equipement> getInventaire() {
+        return new ArrayList<>(inventaire);
     }
 
     public Map<String, Equipement> getEquipementPorte() {
@@ -182,6 +182,31 @@ public class Joueur extends Personnage {
 
             if (type.equals("Armure") && equipement instanceof Armure armure) {
                 return armure;
+            }
+        }
+        return null;
+    }
+
+
+    public String getArmeString() {
+        for (Map.Entry<String, Equipement> entry : equipementPorte.entrySet()) {
+            String type = entry.getKey();
+            Equipement equipement = entry.getValue();
+
+            if (type.equals("Arme") && equipement instanceof Arme arme) {
+                return arme.getNom();
+            }
+        }
+        return null;
+    }
+
+    public String getArmureString() {
+        for (Map.Entry<String, Equipement> entry : equipementPorte.entrySet()) {
+            String type = entry.getKey();
+            Equipement equipement = entry.getValue();
+
+            if (type.equals("Armure") && equipement instanceof Armure armure) {
+                return armure.getNom();
             }
         }
         return null;

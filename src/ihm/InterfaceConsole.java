@@ -1,5 +1,6 @@
 package ihm;
 
+import equipement.Equipement;
 import jeu.*;
 import maitredujeu.MaitreDuJeu;
 import personnage.Joueur;
@@ -26,8 +27,15 @@ public class InterfaceConsole {
 
         maitreDuJeu.setPartie(partie);
         creerJoueur();
-
-        afficherStats();
+        for(int i = 0; i < partie.getJoueurs().size(); i++){
+            Joueur joueur = partie.getJoueurs().get(i);
+            System.out.println("Bienvenue " + joueur.getNom() + " !");
+            System.out.println("Voici vos stats : ");
+            afficherStatsSolo(joueur);
+            System.out.println("Souhaitez-vous équiper un équipement ? (O/N)");
+            String reponse = scanner.nextLine();
+            equiper(reponse, joueur);
+        }
         System.out.println("Le Maître du Jeu pose le contexte...");
         System.out.print("Maître du Jeu - ");
         String contexte = scanner.nextLine();
@@ -72,7 +80,6 @@ public class InterfaceConsole {
                     System.out.println("Tour " + tour + ":");
 
                     System.out.println(partie.getDonjonCourant().getCarte().afficher());
-                    System.out.println(personnage.getNom());
                     afficherStatsSolo(personnage);
                     Action action = null;
                     System.out.println(personnage.getNom() + " il vous reste " + (3- i) + " actions que souhaitez-vous faire ?");
@@ -86,12 +93,13 @@ public class InterfaceConsole {
                         case ATTAQUER :
                             if(personnage instanceof Joueur) {
                                 Joueur joueur = (Joueur) personnage;
+                                System.out.println("Voici les monstres disponibles : " + partie.getDonjonCourant().getMonstresString());
                                 System.out.println("Qui voulez-vous attaquer ? (Entrez le nom du monstre)");
                                 String cible = scanner.nextLine();
                                 Monstre monstreCible = null;
-                                for (Personnage p : partie.getPersonnages()) {
-                                    if (p instanceof Monstre && p.getNom().equalsIgnoreCase(cible)) {
-                                        monstreCible = (Monstre) p;
+                                for (Monstre m : partie.getDonjonCourant().getMonstres()) {
+                                    if (m.getNom().equalsIgnoreCase(cible.trim())) {
+                                        monstreCible = m;
                                         break;
                                     }
                                 }
@@ -100,6 +108,14 @@ public class InterfaceConsole {
                                 } else {
                                     System.out.println("Monstre introuvable.");
                                     i-= 1;
+                                }
+                                if(monstreCible.getPV() <= 0) {
+                                    partie.getDonjonCourant().getMonstres().remove(monstreCible);
+                                    partie.getDonjonCourant().getOrdreJeu().remove(monstreCible);
+                                }
+                                if(partie.getDonjonCourant().estTerminee()) {
+                                    System.out.println("Tous les monstres ont été vaincus !");
+                                    return;
                                 }
                             }
                             else {
@@ -125,9 +141,9 @@ public class InterfaceConsole {
                             String caseDestination = scanner.nextLine();
                             personnage.seDeplacer(convertirPosition(caseDestination));
                             break;
-                        /*case EQUIPER :
+                        case EQUIPER :
                             Joueur joueur = (Joueur) personnage;
-                            System.out.println("Voici votre inventaire : " + joueur.getInventaire());
+                            System.out.println("Voici votre inventaire : " + joueur.getInventaireString());
                             System.out.println("Voici votre équipement actuel : " + joueur.getEquipementPorte());
                             System.out.println("RAPPEL : Vous ne pouvez équiper qu'une arme et qu'une armure à la fois.");
                             System.out.println("Quel équipement voulez-vous équiper ? (Entrez le nom de l'équipement ou 'annuler' pour ne rien faire (cela ne vous coûtera pas de tour))");
@@ -137,7 +153,20 @@ public class InterfaceConsole {
                                 i -= 1;
                                 break;
                             }
-                            joueur.equiper(equipement);*/
+                            Equipement equipementAEquiper = null;
+                            for (Equipement eq : joueur.getInventaire()) {
+                                if (eq.getNom().equalsIgnoreCase(equipement.trim())) {
+                                    equipementAEquiper = eq;
+                                    break;
+                                }
+                            }
+                            if (equipementAEquiper != null) {
+                                joueur.equiper(equipementAEquiper);
+                            } else {
+                                System.out.println("Équipement introuvable dans votre inventaire.");
+                                i -= 1;
+                            }
+                            break;
                         case RAMASSER :
                             Joueur joueurr = (Joueur) personnage;
                             System.out.println("Voici les équipements disponibles dans le donjon : " + partie.getDonjonCourant().getEquipementString());
@@ -147,9 +176,6 @@ public class InterfaceConsole {
                                 joueurr.seDeplacer(convertirPosition(caseRamassage));
                             }
                             break;
-
-                        //case COMMENTER :
-                            //maitreDuJeu.commenter(partie.getJoueurs(), personnage);
                     }
                 }
             }
@@ -169,7 +195,6 @@ public class InterfaceConsole {
                 System.out.println("Entrée invalide. Veuillez entrer un nombre entier.");
             }
         }
-
         for (int i = 0; i < nombreJoueurs; i++) {
             System.out.print("Entrez le nom du joueur " + (i + 1) + " : ");
             String nom = scanner.nextLine().trim();
@@ -187,7 +212,6 @@ public class InterfaceConsole {
                     System.out.println("Erreur : " + e.getMessage());
                 }
             }
-
             Classe classe = null;
             while (classe == null) {
                 try {
@@ -217,7 +241,7 @@ public class InterfaceConsole {
             System.out.println(BOLD_RED + "Vitesse : " + WHITE + joueur.getVitesse() + RESET);
             System.out.println(BOLD_RED + "Chance : " + WHITE + joueur.getInitiative() + RESET);
             System.out.println(BOLD_RED + "Armure : " + WHITE + joueur.getClasseArmure() + RESET);
-            System.out.println(BOLD_RED + "Inventaire : " + WHITE + joueur.getInventaire() + RESET);
+            System.out.println(BOLD_RED + "Inventaire : " + WHITE + joueur.getInventaireString() + RESET);
             System.out.println(BOLD_RED + "Initiative : " + WHITE + joueur.getInitiative() + RESET);
             if (i < partie.getJoueurs().size() - 1) {
                 System.out.println(BOLD_RED + "------------------------------" + RESET);
@@ -226,12 +250,24 @@ public class InterfaceConsole {
     }
 
     public void afficherStatsSolo(Personnage personnage){
+        System.out.println(personnage.getNom());
         System.out.println("    Vie : " + personnage.getPV() + " / " + personnage.getPVMax());
         if(personnage instanceof Joueur) {
             Joueur joueur = (Joueur) personnage;
-            System.out.println("    Armure : " + joueur.getArmure());
-            System.out.println("    Arme : " + joueur.getArme());
-            System.out.println("    Inventaire : " + joueur.getInventaire());
+            String aucune = "Aucune";
+            if(joueur.getArmure() == null) {
+                System.out.println("    Armure : " + aucune);;
+            }
+            else {
+                System.out.println("    Armure : " + joueur.getArmureString());
+            }
+            if(joueur.getArme() == null) {
+                System.out.println("    Arme : " + aucune);;
+            }
+            else {
+                System.out.println("    Arme : " + joueur.getArmeString());
+            }
+            System.out.println("    Inventaire : " + joueur.getInventaireString());
         }
         System.out.println("    Force : " + personnage.getForce());
         System.out.println("    Dextérité : " + personnage.getDexterite());
@@ -291,27 +327,62 @@ public class InterfaceConsole {
     }
 
     public void initialiserMonstre() {
-        System.out.println("Entrez le nom du monstre :");
-        String nomMonstre = scanner.nextLine();
-        System.out.println("Entrez le numéro du monstre :");
-        int numeroMonstre = Integer.parseInt(scanner.nextLine());
-        System.out.println("Entrez les PV du monstre :");
-        int PV = Integer.parseInt(scanner.nextLine());
-        System.out.println("Entrez la force du monstre :");
-        int force = Integer.parseInt(scanner.nextLine());
-        System.out.println("Entrez la dextérité du monstre :");
-        int dexterite = Integer.parseInt(scanner.nextLine());
-        System.out.println("Entrez la vitesse du monstre :");
-        int vitesse = Integer.parseInt(scanner.nextLine());
-        System.out.println("Entrez l'initiative du monstre :");
-        int initiative = Integer.parseInt(scanner.nextLine());
-        System.out.println("Entrez la portée du monstre :");
-        int portee = Integer.parseInt(scanner.nextLine());
-        System.out.println("Entrez les dégâts du monstre :");
-        int degats = Integer.parseInt(scanner.nextLine());
-        System.out.println("Entrez la classe d'armure du monstre :");
-        int classeArmure = Integer.parseInt(scanner.nextLine());
-        partie.creerMonstre(nomMonstre, numeroMonstre, PV, force, dexterite, vitesse, initiative, portee, degats, classeArmure);
+        try {
+            System.out.println("Entrez le nom du monstre :");
+            String nomMonstre = scanner.nextLine();
+            System.out.println("Entrez le numéro du monstre :");
+            int numeroMonstre = Integer.parseInt(scanner.nextLine());
+            System.out.println("Entrez les PV du monstre :");
+            int PV = Integer.parseInt(scanner.nextLine());
+            System.out.println("Entrez la force du monstre :");
+            int force = Integer.parseInt(scanner.nextLine());
+            System.out.println("Entrez la dextérité du monstre :");
+            int dexterite = Integer.parseInt(scanner.nextLine());
+            System.out.println("Entrez la vitesse du monstre :");
+            int vitesse = Integer.parseInt(scanner.nextLine());
+            System.out.println("Entrez l'initiative du monstre :");
+            int initiative = Integer.parseInt(scanner.nextLine());
+            System.out.println("Entrez la portée du monstre :");
+            int portee = Integer.parseInt(scanner.nextLine());
+            System.out.println("Entrez les dégâts du monstre :");
+            int degats = Integer.parseInt(scanner.nextLine());
+            System.out.println("Entrez la classe d'armure du monstre :");
+            int classeArmure = Integer.parseInt(scanner.nextLine());
+            partie.creerMonstre(nomMonstre, numeroMonstre, PV, force, dexterite, vitesse, initiative, portee, degats, classeArmure);
+        } catch (NumberFormatException e) {
+            System.out.println("Entrée invalide : veuillez entrer un nombre entier pour les valeurs numériques.");
+            initialiserMonstre();
+        } catch (Exception e) {
+            System.out.println("Une erreur est survenue lors de la création du monstre : " + e.getMessage());
+            initialiserMonstre();
+        }
+    }
+
+    public void equiper(String reponse, Joueur joueur) {
+        while (reponse.equalsIgnoreCase("O")) {
+            afficherStatsSolo(joueur);
+            System.out.println("Quel équipement voulez-vous équiper ? (Entrez le nom de l'équipement ou 'annuler' pour ne rien équiper.)");
+            String equipement = scanner.nextLine();
+            if (equipement.equalsIgnoreCase("annuler")) {
+                System.out.println("Vous avez choisi de ne rien équiper.");
+                break;
+            }
+            Equipement equipementAEquiper = null;
+            for (Equipement eq : joueur.getInventaire()) {
+                if (eq.getNom().equalsIgnoreCase(equipement.trim())) {
+                    equipementAEquiper = eq;
+                    break;
+                }
+            }
+            if (equipementAEquiper != null) {
+                joueur.equiper(equipementAEquiper);
+                System.out.println("Vous avez équipé : " + equipementAEquiper.getNom());
+            } else {
+                System.out.println("Équipement introuvable dans votre inventaire.");
+            }
+            System.out.println("Souhaitez-vous équiper un autre équipement ? (O/N)");
+            reponse = scanner.nextLine();
+        }
     }
 
     public static Position convertirPosition(String saisie) {

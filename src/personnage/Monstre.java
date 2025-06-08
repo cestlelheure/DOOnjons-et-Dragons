@@ -48,10 +48,6 @@ public class Monstre extends Personnage{
         return 0;
     }
 
-    @Override
-    public int getClasseArmure() {
-        return this.getClasseArmure();
-    }
 
     public int getPortee(){
         return this.portee;
