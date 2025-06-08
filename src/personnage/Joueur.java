@@ -2,15 +2,11 @@ package personnage;
 
 import personnage.classe.Classe;
 import equipement.*;
-import jeu.Position;
 import personnage.race.Race;
 import jeu.Des;
 import sort.Sort;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Joueur extends Personnage {
     private final Race race;
@@ -54,25 +50,40 @@ public class Joueur extends Personnage {
     }
 
     public int attaquer(Monstre cible) {
+        Scanner scanner = new Scanner(System.in);
         if(this.getPosition().distanceDe(cible.getPosition()) > this.getPortee()){
             return 0;
         }
+        System.out.println("Lancer un dé de 20 (appuyez sur n'importe quelle touche)");
+        scanner.nextLine();
         int degats = Des.lancer1D20();
+        System.out.println("Vous avez fait " + degats);
         if(estDistance()){
+            System.out.print("Votre attaque est de " + degats + "+");
             degats += Des.lancer(1, this.getForce());
+            System.out.println(this.getForce() + "(force) = " + degats);
         }
         else{
+            System.out.print("Votre attaque est de " + degats + "+");
             degats += Des.lancer(1, this.getDexterite());
+            System.out.println(this.getDexterite() + "(dextérité) = " + degats);
         }
 
         if(degats > cible.getClasseArmure()){
-            degats -= cible.getClasseArmure();
+            System.out.println("Lancez " + this.getArme().getDegats() + " pour infliger des dégâts (appuyez sur n'importe quelle touche)");
+            scanner.nextLine();
+            degats = this.utiliserArme();
+            System.out.println(cible.getNom() + "subit " + degats + " dégâts !");
+            cible.recevoirDegats(degats);
+            if (!cible.estVivant()) {
+                System.out.println(cible.getNom() + " est mort !");
+            } else {
+
+                System.out.println("Il lui reste " + cible.getPV() + " PV.");
+            }
         }
         else{
-            degats = 0;
-        }
-        if(degats > cible.getClasseArmure()){
-            cible.recevoirDegats(degats);
+            System.out.println("L'attaque a échoué, " + cible.getNom() + " n'a pas subi de dégâts.");
         }
         return 0;
     }
@@ -150,5 +161,36 @@ public class Joueur extends Personnage {
 
     public Classe getClasse() {
         return this.classe;
+    }
+
+    public Arme getArme() {
+        for (Map.Entry<String, Equipement> entry : equipementPorte.entrySet()) {
+            String type = entry.getKey();
+            Equipement equipement = entry.getValue();
+
+            if (type.equals("Arme") && equipement instanceof Arme arme) {
+                return arme;
+            }
+        }
+        return null;
+    }
+
+    public Armure getArmure() {
+        for (Map.Entry<String, Equipement> entry : equipementPorte.entrySet()) {
+            String type = entry.getKey();
+            Equipement equipement = entry.getValue();
+
+            if (type.equals("Armure") && equipement instanceof Armure armure) {
+                return armure;
+            }
+        }
+        return null;
+    }
+
+    public int utiliserArme(){
+        int des = Integer.parseInt(this.getArme().getDegats().substring(0, 1));
+        int faces = Integer.parseInt(this.getArme().getDegats().substring(2, 3));
+        int resultat = Des.lancer(des, faces);
+        return resultat;
     }
 }

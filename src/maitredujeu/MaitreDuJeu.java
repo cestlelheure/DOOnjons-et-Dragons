@@ -32,42 +32,34 @@ public class MaitreDuJeu {
 
     public Monstre creerMonstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int degats, int classeArmure)
     {
-
         Monstre monstre = new Monstre(espece, numero, PV, force, dexterite, vitesse, initiative, portee, degats, classeArmure);
         m_partie.getPersonnages().add(monstre);
         return monstre;
     }
 
-    public void positionnerPersonnages(List<Personnage> personnage)
-    {
-        for(int i = 0; i < personnage.size(); i++)
-        {
-            int x = 0, y = 0;
-            boolean xValide = false, yValide = false;
-            while (!xValide) {
+    public void positionnerPersonnages(List<Personnage> personnage) {
+        for (int i = 0; i < personnage.size(); i++) {
+            boolean positionValide = false;
+            Position position = null;
+            System.out.println(m_partie.getDonjonCourant().getCarte().afficher());
+            while (!positionValide) {
                 try {
-                    System.out.println("Entrez la coordonnée x de " + personnage.get(i).getNom() + " :");
-                    x = Integer.parseInt(scanner.nextLine());
-                    xValide = true;
-                } catch (NumberFormatException e) {
-                    System.out.println("Entrée invalide pour x : veuillez entrer un nombre entier.");
+                    System.out.println("Entrez la position de " + personnage.get(i).getNom() + " (ex: B3) :");
+                    String saisie = scanner.nextLine().trim();
+                    position = ihm.InterfaceConsole.convertirPosition(saisie);
+                    if (m_partie.getDonjonCourant().getPositions().contains(position)) {
+                        System.out.println("Cet emplacement est déjà occupé.");
+                    } else {
+                        positionValide = true;
+                    }
                 } catch (Exception e) {
-                    System.out.println("Erreur lors de la saisie de x : " + e.getMessage());
+                    System.out.println("Format invalide ou erreur: " + e.getMessage());
                 }
             }
-            while (!yValide) {
-                try {
-                    System.out.println("Entrez la coordonnée y de " + personnage.get(i).getNom() + " :");
-                    y = Integer.parseInt(scanner.nextLine());
-                    yValide = true;
-                } catch (NumberFormatException e) {
-                    System.out.println("Entrée invalide pour y : veuillez entrer un nombre entier.");
-                } catch (Exception e) {
-                    System.out.println("Erreur lors de la saisie de y : " + e.getMessage());
-                }
-            }
-            personnage.get(i).setPosition(new Position(x, y));
-            m_partie.getDonjonCourant().getPositions().add(new Position(x, y));
+            personnage.get(i).setPosition(position);
+            m_partie.getDonjonCourant().ajouterPersonnage(personnage.get(i), position);
+            m_partie.getDonjonCourant().getCarte().placerPersonnage(position, personnage.get(i));
+            m_partie.getDonjonCourant().getPositions().add(position);
         }
     }
 
@@ -306,5 +298,14 @@ public class MaitreDuJeu {
 
     public void setPartie(Partie partie) {
         this.m_partie = partie;
+    }
+
+    public void creerDimensionsDonjon() {
+        System.out.println("Entrez la largeur du donjon :");
+        int largeur = Integer.parseInt(scanner.nextLine());
+        System.out.println("Entrez la hauteur du donjon :");
+        int hauteur = Integer.parseInt(scanner.nextLine());
+        m_partie.getDonjonCourant().getCarte().setLargeur(largeur);
+        m_partie.getDonjonCourant().getCarte().setHauteur(hauteur);
     }
 }

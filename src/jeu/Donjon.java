@@ -14,6 +14,7 @@ public class Donjon {
     private Carte carte;
     private List<Position> positions;
     private List<Personnage> ordreJeu;
+    private List<Monstre> monstres = new ArrayList<>();
     private HashMap<Position, Equipement> equipement;
     private int personnageCourant;
     private boolean estTermine;
@@ -22,7 +23,7 @@ public class Donjon {
 
     public Donjon(String description) {
         this.description = description;
-        this.carte = new Carte(10, 10);
+        this.carte = new Carte(0, 0);
         this.positions = new ArrayList<>();
         this.ordreJeu = new ArrayList<>();
         this.equipement = new HashMap<>();
@@ -83,8 +84,9 @@ public class Donjon {
         }
     }
 
-    public boolean estTermine() {
-        return estTermine;
+    public boolean estTerminee()
+    {
+        return monstres.isEmpty();
     }
 
     public boolean estVictoire() {
@@ -95,17 +97,11 @@ public class Donjon {
         return description;
     }
 
-    public void ajouterMonstre(Monstre monstre, Position position) {
+    public void ajouterPersonnage(Personnage personnage, Position position) {
         if (carte.estAccessible(position)) {
-            carte.placerPersonnage(position, monstre);
-            ordreJeu.add(monstre);
-        }
-    }
-
-    public void ajouterJoueur(Joueur joueur, Position position) {
-        if (carte.estAccessible(position)) {
-            carte.placerPersonnage(position, joueur);
-            ordreJeu.add(joueur);
+            carte.placerPersonnage(position, personnage);
+            ordreJeu.add(personnage);
+            positions.add(position);
         }
     }
 
@@ -137,7 +133,35 @@ public class Donjon {
         return positions;
     }
 
+    public List<String> getOrdreJeuString() {
+        determinerOrdreInitiative();
+        List<String> noms = new ArrayList<>();
+        for (Personnage p : ordreJeu) {
+            noms.add(p.getNom());
+        }
+        return noms;
+    }
+
     public List<Personnage> getOrdreJeu() {
+        determinerOrdreInitiative();
         return ordreJeu;
     }
+
+    public List<Monstre> getMonstres() {
+        return monstres;
+    }
+
+    public String getEquipementString() {
+        String equipements = "";
+        for (var entry : equipement.entrySet()) {
+            equipements += entry.getKey().toString() + " : " + entry.getValue().toString() + " ; ";
+        }
+        return equipements;
+    }
+
+   public HashMap<Position, Equipement> getEquipement() {
+        return equipement;
+    }
+
+
 }

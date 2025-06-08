@@ -166,4 +166,12 @@ public class Carte
 
         return sb.toString();
     }
+
+    public void setLargeur(int largueur) {
+        this.largueur = largueur;
+    }
+
+    public void setHauteur(int hauteur) {
+        this.hauteur = hauteur;
+    }
 }

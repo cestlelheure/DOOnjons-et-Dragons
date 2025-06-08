@@ -20,5 +20,4 @@ public interface Classe {
         };
     }
     void initialiserSorts(Joueur joueur) ;
-
 }

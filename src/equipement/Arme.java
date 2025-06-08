@@ -5,13 +5,13 @@ import personnage.Joueur;
 public abstract class Arme implements Equipement
 {
     protected String nom;
-    protected int degats;
+    protected String degats;
     protected int portee;
     protected Boolean estArmeDeGuerre;
     protected Boolean estArmeDistance;
     protected String type = "Arme";
 
-    public Arme(String nom, int degats, int portee)
+    public Arme(String nom, String degats, int portee)
     {
         this.nom = nom;
         this.degats = degats;
@@ -20,7 +20,7 @@ public abstract class Arme implements Equipement
         estArmeDistance = false;
     }
 
-    public int getDegats()
+    public String getDegats()
     {
         return degats;
     }

@@ -2,6 +2,7 @@ package jeu;
 
 import maitredujeu.MaitreDuJeu;
 import personnage.Joueur;
+import personnage.Monstre;
 import personnage.Personnage;
 import personnage.classe.Classe;
 import personnage.race.Race;
@@ -37,6 +38,13 @@ public class Partie
         return joueur;
     }
 
+    public Monstre creerMonstre(String espece, int numero, int PV, int force, int dexterite, int vitesse, int initiative, int portee, int degats, int classeArmure)
+    {
+        Monstre monstre = new Monstre(espece, numero, PV, force, dexterite, vitesse, initiative, portee, degats, classeArmure);
+        personnages.add(monstre);
+        getDonjonCourant().getMonstres().add(monstre);
+        return monstre;
+    }
 
     public void passerAuDonjonSuivant()
     {
@@ -48,11 +56,6 @@ public class Partie
             estTerminee = true;
             System.out.println("Tous les donjons ont été complétés !");
         }
-    }
-
-    public boolean estTerminee()
-    {
-        return estTerminee;
     }
 
     public boolean estVictoire()

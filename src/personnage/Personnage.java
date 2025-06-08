@@ -19,9 +19,16 @@ public abstract class Personnage
         this.PV -= degats;
     }
 
-    public void seDeplacer(int distance)
+    public void seDeplacer(Position caseDestination)
     {
-        //A COMPLETERRRRRRR
+        if(this.position.distanceDe(caseDestination) <= this.vitesse)
+        {
+            this.position = caseDestination;
+        }
+        else
+        {
+            System.out.println("Déplacement impossible, distance trop grande.");
+        }
     }
 
     public boolean estVivant()
@@ -79,11 +86,11 @@ public abstract class Personnage
     }
 
     public void setClasseArmure(int classeArmure) {
-        this.classeArmure += classeArmure;
+        this.classeArmure = classeArmure;
     }
 
     public void setDexterite(int dexterite) {
-        this.dexterite += dexterite;
+        this.dexterite = dexterite;
     }
 
     public void setPV(int PV){
@@ -95,19 +102,20 @@ public abstract class Personnage
     }
 
     public void setPVMax(int PVMax) {
-        this.PVMax += PVMax;
+        this.PVMax = PVMax;
     }
 
     public void setForce(int force) {
-        this.force += force;
+        this.force = force;
     }
 
     public void setInitiative(int initiative) {
-        this.initiative += initiative;
+        this.initiative = initiative;
     }
 
     public void setVitesse(int vitesse) {
-        this.vitesse += vitesse;
+        this.vitesse = vitesse;
     }
+
 }
 

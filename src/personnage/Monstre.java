@@ -14,15 +14,15 @@ public class Monstre extends Personnage{
         this.m_numero = m_numero;
         this.portee = portee;
         this.degats = degats;
-        this.setClasseArmure(classeArmure);
 
+        this.setNom(m_espece);
+        this.setClasseArmure(classeArmure);
         this.setPV(PV);
         this.setPVMax(PV);
         this.setForce(force);
         this.setDexterite(dexterite);
         this.setVitesse(vitesse);
         this.setInitiative(initiative);
-        ;
     }
 
     public int attaquer(Personnage cible) {
